@@ -19,6 +19,11 @@ class Player:
     def addPoints(self)-> int:
         self.score = self.score + 10 
         return self.score
+    
+    # Réduire le nombre de vies du joueur
+    def lifeLess(self):
+        self.life = self.life - 1
+
 
 
 
