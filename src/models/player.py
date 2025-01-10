@@ -15,5 +15,11 @@ class Player:
         self.score = score
         self.life = life
 
+    # Ajouter des points au score du joueur
+    def addPoints(self)-> int:
+        self.score = self.score + 10 
+        return self.score
+
+
 
     
