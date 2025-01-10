@@ -1,3 +1,5 @@
+from timer import Timer
+
 class Player:
 
     # nom du joueur
@@ -12,8 +14,13 @@ class Player:
     # Initialisation du joueur
     def _init_(self, name: str, score: int, life: int):
         self.name = name
-        self.score = score
-        self.life = life
+        self.score = 0
+        self.life = 3
+        self.stats = { # dictionnaire
+            "reaction_times": [],
+            "errors": 0,
+            "total_moles": 0,
+        }
 
     # Ajouter des points au score du joueur
     def addPoints(self)-> int:
@@ -25,17 +32,24 @@ class Player:
         self.life = self.life - 1
 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
-    def tapMole(self, position: int, correctPosition: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
+    def tapMole(self, position: int, mole_position: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
         # position = là ou l'utilisateur tape
-        # correctPosition = position de la taupe
-        if position == correctPosition:
+        # mole_position = position de la taupe    
+        reaction_time = self.timer.calculateInterval()
+        self.stats["reaction_times"].append(reaction_time)
+
+        if position == mole_position:
             self.addPoints()
+            self.incrementMoles()
             return True
         else:
             self.lifeLess()
+            self.stats["errors"] += 1
             return False
-
-
-
+        
+ 
+    # Incrémentation du nombre de taupe
+    def incrementMoles(self):
+        self.stats["total_moles"] += 1
 
     
