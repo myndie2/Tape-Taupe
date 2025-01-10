@@ -52,4 +52,11 @@ class Player:
     def incrementMoles(self):
         self.stats["total_moles"] += 1
 
-    
+
+    # Générer les statistique du joueur à la fin du jeu (vitesse moyenne )
+    def calculateStatAveragePlayerSpeed(self) -> float:
+        # si il n'y a pas de temps de réaction d'enregistré, on retourne 0.0 sinon on calcule la vitesse moyenne
+        if not self.stats["reaction_times"]: 
+            return 0.0
+        # calcul de la vitesse moyenne de réaction
+        return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
