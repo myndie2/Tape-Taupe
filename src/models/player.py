@@ -24,6 +24,17 @@ class Player:
     def lifeLess(self):
         self.life = self.life - 1
 
+    # Gérer l'action du joueur l'orsqu'il cache un arUco
+    def tapMole(self, position: int, correctPosition: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
+        # position = là ou l'utilisateur tape
+        # correctPosition = position de la taupe
+        if position == correctPosition:
+            self.addPoints()
+            return True
+        else:
+            self.lifeLess()
+            return False
+
 
 
 
