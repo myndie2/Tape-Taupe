@@ -18,8 +18,8 @@ class Player:
         self.life = 3
         self.stats = { # dictionnaire
             "reaction_times": [],
-            "errors": 0,
-            "total_moles": 0,
+            "errors": 0,  #je sais pas si c'est utile
+            "total_moles_tapees": 0,
         }
 
     # Ajouter des points au score du joueur
@@ -31,6 +31,7 @@ class Player:
     def lifeLess(self):
         self.life = self.life - 1
 
+    # comment ça va etre géré ? il faut lier à la fonction de detection de Aruco, si aruco detecté alors faire marcher la fonction 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
     def tapMole(self, position: int, mole_position: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
         # position = là ou l'utilisateur tape
@@ -38,19 +39,19 @@ class Player:
         reaction_time = self.timer.calculateInterval()
         self.stats["reaction_times"].append(reaction_time)
 
-        if position == mole_position:
+        if position == mole_position: # l'utilisateur tape la bonne taupe
             self.addPoints()
             self.incrementMoles()
             return True
-        else:
+        else:   # l'utilisateur tape la mauvaise taupe
             self.lifeLess()
             self.stats["errors"] += 1
             return False
-        
+
  
     # Incrémentation du nombre de taupe
     def incrementMoles(self):
-        self.stats["total_moles"] += 1
+        self.stats["total_moles_tapees"] += 1
 
 
     # Générer les statistique du joueur à la fin du jeu (vitesse moyenne )
@@ -60,3 +61,17 @@ class Player:
             return 0.0
         # calcul de la vitesse moyenne de réaction
         return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
+
+
+    # Générer les statistiques du joueur à la fin du jeu. Calcul du pourcentage de réussite
+    def calculateStatPercentageSuccessPlayer(self) -> float:
+        # si il n'y a pas de taupe qui ont été touchés (échec), on retourne 0.0 sinon on calcule le pourcentage de réussite
+        if self.stats["total_moles_tapees"] == 0:
+            return 0.0
+
+        # problème ici, il faudrait récupérer le nombde de taupes aparraissant 
+        # prendre la focntion de camille qui stocke le nombre de taupe 
+
+        # Calcul du pourcentage de réussite basé sur les taupes correctement tapée
+        return (self.stats["total_moles_tapees"] / self.stats["total_moles"]) * 100
+        # (self.stats["total_moles_tapees"] / self.stats["nombre total de taupes"]) * 100
