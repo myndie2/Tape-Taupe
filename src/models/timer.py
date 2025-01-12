@@ -1,3 +1,5 @@
+import time
+
 class Timer:
 
     # temps ou la taupe précédente à été tapée
@@ -6,15 +8,12 @@ class Timer:
     # temps ou la taupe actuelle à été tapée
     currentMoleTime: float
 
-    # temps de début du niveau
-    startLimit: float
-
-    # temps limite pour le niveau
-    timeLimit: float
-
     # liste des intervalles de temps d'apparition des taupes
     stock_intervals: list[float]
 
-
-
-
+    def __init__(self):
+        self.last_mole_time = None  
+        self.current_mole_time = None  
+        self.start_time = None  
+        self.time_limit = 60  
+        self.stock_intervals = []  
