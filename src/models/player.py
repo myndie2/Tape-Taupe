@@ -36,6 +36,7 @@ class Player:
     def tapMole(self, position: int, mole_position: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
         # position = là ou l'utilisateur tape
         # mole_position = position de la taupe    
+        timer.updateTimes()
         reaction_time = self.timer.calculateInterval()
         self.stats["reaction_times"].append(reaction_time)
 
