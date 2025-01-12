@@ -48,3 +48,14 @@ class Timer:
             return 0.0
         return self.current_mole_time - self.last_mole_time
     
+    # Met à jour les temps pour la taupe actuelle et la taupe précédente et on stocke l'intervalle 
+    def updateTimes(self):
+        if self.current_mole_time is not None:
+            # on sauvegarde l'ancien temps dans last_mole_time
+            self.last_mole_time = self.current_mole_time
+        self.current_mole_time = time.time()
+        # Ajouter l'intervalle à la liste stock_intervals
+        if self.last_mole_time is not None:
+            interval = self.calculateInterval()
+            self.stock_intervals.append(interval)
+
