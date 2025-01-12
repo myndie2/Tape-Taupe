@@ -23,3 +23,12 @@ class Timer:
         # démarrage du chronomètre
         self.start_time = time.time()
 
+    # calcule le temps écoulé
+    def timelimit(self) -> float:
+        # retoune 0.0 si le chronomètre n'a pas démarré 
+        if self.start_time is None:
+            return 0.0
+        # retourne le temps écoulé depuis le début du niveau
+        return time.time() - self.start_time
+    
+
