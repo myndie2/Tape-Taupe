@@ -59,3 +59,9 @@ class Timer:
             interval = self.calculateInterval()
             self.stock_intervals.append(interval)
 
+    #  Réinitialise les variables du chronomètre pour un nouveau niveau
+    def reset(self):
+        self.last_mole_time = None
+        self.current_mole_time = None
+        self.start_time = None
+        self.stock_intervals.clear()
