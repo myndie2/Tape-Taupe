@@ -17,3 +17,9 @@ class Timer:
         self.start_time = None  
         self.time_limit = 60  
         self.stock_intervals = []  
+
+    # démarrage du chronomètre
+    def startlimit(self):
+        # démarrage du chronomètre
+        self.start_time = time.time()
+
