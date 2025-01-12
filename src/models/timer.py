@@ -32,3 +32,12 @@ class Timer:
         return time.time() - self.start_time
     
 
+    # Calcule la vitesse moyenne du joueur (temps moyen entre deux taupes tapées)
+    def calculateAverageSpeed(self) -> float:
+        # si aucune taupe à été tapée, on retourne 0.0
+        if not self.stock_intervals:
+            return 0.0
+        # calcul du temps moyen entre deux taupes tapées
+        return sum(self.stock_intervals) / len(self.stock_intervals)
+    
+
