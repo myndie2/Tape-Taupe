@@ -41,3 +41,10 @@ class Timer:
         return sum(self.stock_intervals) / len(self.stock_intervals)
     
 
+    # Calcule l'intervalle entre le moment où la taupe précédente a été tapée et le moment où la taupe actuelle a été tapée
+    def calculateInterval(self) -> float:
+        # si aucune taupe a été tapée, on retourne 0.0
+        if self.last_mole_time is None or self.current_mole_time is None:
+            return 0.0
+        return self.current_mole_time - self.last_mole_time
+    
