@@ -1,48 +1,72 @@
 import cv2
 import numpy as np
-from player import Player
+from player import Player  # Assurez-vous que cette classe est correcte et accessible
 
-
-# Fonction pour ouvrir une image de fond et afficher les vies
-def open_image(image_path, player):
+# Fonction pour afficher l'image de base
+def display_base_image(image_path):
     # Charger l'image principale (image de fond)
     image = cv2.imread(image_path)
 
-    # Taille de l'image de fond (par exemple 600x800)
-    height, width = image.shape[:2]
+    if image is None:
+        print("Erreur : Impossible de charger l'image de fond.")
+        return None
 
-    # Charger l'image à superposer (vie.png)
+    # Afficher l'image de base dans une fenêtre
+    cv2.imshow("Game Base", image)
+    # Attendre une touche pour fermer la fenêtre
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+    return image
+
+
+def update_lives(image, lives_count):
+    # Charger l'image des vies
     overlay_image = cv2.imread("vie.png", cv2.IMREAD_UNCHANGED)
-
-    # Redimensionner l'image à superposer si nécessaire (par exemple, à 50x50 pixels)
+    
+    if overlay_image is None:
+        print("Erreur : Impossible de charger l'image des vies.")
+        return
+    
+    # Redimensionner l'image des vies
     overlay_image = cv2.resize(overlay_image, (50, 50))
-
-    # Obtenir les dimensions de l'image à superposer
     h, w = overlay_image.shape[:2]
 
-    # Position des vies sur l'image
-    x1, y1 = 500, 615
-    x2, y2 = 559, 615
-    x3, y3 = 617, 615
+    # Positions des vies
+    positions = [
+        (500, 615),  # Première vie
+        (559, 615),  # Deuxième vie
+        (617, 615),  # Troisième vie
+    ]
 
-    # En fonction du nombre de vies du joueur, afficher les vies correspondantes
-    if player.life == 3:
-        image[y1:y1+h, x1:x1+w] = overlay_image[:, :, :3]  # Afficher la première vie
-        image[y2:y2+h, x2:x2+w] = overlay_image[:, :, :3]  # Afficher la deuxième vie
-        image[y3:y3+h, x3:x3+w] = overlay_image[:, :, :3]  # Afficher la troisième vie
-    elif player.life == 2:
-        image[y1:y1+h, x1:x1+w] = overlay_image[:, :, :3]  # Afficher la première vie
-        image[y2:y2+h, x2:x2+w] = overlay_image[:, :, :3]  # Afficher la deuxième vie
-    elif player.life == 1:
-        image[y1:y1+h, x1:x1+w] = overlay_image[:, :, :3]  # Afficher la première vie
+    for i in range(lives_count):
+        x, y = positions[i]
 
-    # Afficher l'image dans une fenêtre
-    cv2.imshow("Image with Overlay", image)
+        # Vérification si l'image contient une couche alpha (transparence)
+        if overlay_image.shape[2] == 4:
+            alpha_mask = overlay_image[:, :, 3] / 255.0  # Normaliser la transparence
+            for c in range(3):  # Appliquer pour les canaux RGB
+                image[y:y+h, x:x+w, c] = (
+                    overlay_image[:, :, c] * alpha_mask +
+                    image[y:y+h, x:x+w, c] * (1 - alpha_mask)
+                )
+        else:
+            image[y:y+h, x:x+w] = overlay_image[:, :, :3]
 
-    # Attendre qu'une touche soit pressée pour fermer la fenêtre
+    # Afficher l'image mise à jour
+    cv2.imshow("Game Base", image)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
-player = Player(name="Player1", score=0, life=2)  # Création d'un joueur avec 2 vies
-image_path = "imageSolo.png"  # Chemin de l'image de fond
-open_image(image_path, player)
+
+# Exemple d'utilisation
+if __name__ == "__main__":
+    # Charger l'image de fond
+    image_path = "imageSolo.png"  # Chemin vers l'image de fond
+    image = cv2.imread(image_path)
+    
+    if image is None:
+        print("Erreur : Impossible de charger l'image de fond.")
+    else:
+        # Tester avec différentes vies
+        lives_count = 1 # Modifiez cette valeur pour tester (1, 2 ou 3)
+        update_lives(image, lives_count)

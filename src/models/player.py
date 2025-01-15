@@ -1,6 +1,6 @@
 from timer import Timer
 from camera import Camera
-from playerGrid import PlayerGrid
+from playerGrid import GridPlayer     #from playerGrid import PlayerGrid
 from moleGrid import MoleGrid
 
 class Player:
@@ -15,7 +15,7 @@ class Player:
     life: int
 
     # Initialisation du joueur
-    def _init_(self, name: str, score: int, life: int):
+    def __init__(self, name: str, score: int, life: int):   #def _init_(self, name: str, score: int, life: int):
         self.name = name
         self.score = 0
         self.life = 3
