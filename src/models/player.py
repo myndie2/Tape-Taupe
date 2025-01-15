@@ -1,4 +1,7 @@
 from timer import Timer
+from camera import Camera
+from playerGrid import PlayerGrid
+from moleGrid import MoleGrid
 
 class Player:
 
@@ -31,12 +34,30 @@ class Player:
     def lifeLess(self):
         self.life = self.life - 1
 
-    # comment ça va etre géré ? il faut lier à la fonction de detection de Aruco, si aruco detecté alors faire marcher la fonction 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
     def tapMole(self, position: int, mole_position: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
         # position = là ou l'utilisateur tape
-        # mole_position = position de la taupe    
+        # mole_position = position de la taupe 
+     
+        # Capture une image depuis la caméra
+        ret, frame = camera.captureImg()  
+        # Détecter les ArUco dans l'image
+        is_aruco_detected, marker_corners, marker_ids = playerGrid.camera.detectAruco(frame)
+
+        # Vérifier si un seul ArUco est caché
+        detected_ids = marker_ids.flatten() if marker_ids is not None else []
+        if not playerGrid.is_one_aruco_hidden(detected_ids):
+            self.lifeLess()
+            self.stats["errors"] += 1
+            return False
+        
+        # Identifier la position cachée
+        hidden_ids = set(playerGrid.expected_ids) - set(detected_ids)
+        
+        position = hidden_ids.pop()  # Récupérer l'ID de l'ArUco caché
         timer.updateTimes()
+
+
         reaction_time = self.timer.calculateInterval()
         self.stats["reaction_times"].append(reaction_time)
 
@@ -69,10 +90,7 @@ class Player:
         # si il n'y a pas de taupe qui ont été touchés (échec), on retourne 0.0 sinon on calcule le pourcentage de réussite
         if self.stats["total_moles_tapees"] == 0:
             return 0.0
-
-        # problème ici, il faudrait récupérer le nombde de taupes aparraissant 
-        # prendre la focntion de camille qui stocke le nombre de taupe 
-
+        
         # Calcul du pourcentage de réussite basé sur les taupes correctement tapée
-        return (self.stats["total_moles_tapees"] / self.stats["total_moles"]) * 100
+        return (self.stats["total_moles_tapees"] / moleGrid.nb_mole) * 100
         # (self.stats["total_moles_tapees"] / self.stats["nombre total de taupes"]) * 100
