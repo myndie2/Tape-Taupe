@@ -5,7 +5,7 @@ from camera import Camera
 class MoleGrid : 
     
     # index de la taupe dans la grille
-    position_taupe : int | None
+    position_taupe : int
 
     # grille contenant les taupes
     gridM : []
