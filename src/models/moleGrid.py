@@ -1,7 +1,8 @@
 
 import numpy as np 
+from camera import Camera
 
-class moleGrid : 
+class MoleGrid : 
     
     # index de la taupe dans la grille
     position_taupe : int | None
@@ -17,8 +18,8 @@ class moleGrid :
         self.gridM = [0,0,0]
         self.position_taupe = 3
         self.nb_mole = 0
+        self.camera = camera()
 
-    
 
     # indiquer l'état de la taupe 
     # true : taupe vivante (1)
@@ -38,9 +39,11 @@ class moleGrid :
 
     # Modifier l'état de la taupe en "morte"
     def toBeTap(self) : 
-        # vérifier que la taupe est vivante et tapée
-        if camera ==  self.position_taupe and self.est_vivante() :
-            self.gridM[self.position_taupe] = -1
+        # parcourir le tableau comprenant les Aruco visibles
+        for i in range(0,self.camera.detectAruco(frame).count) :
+            # vérifier que la taupe est vivante et tapée
+            if self.camera.detectAruco(frame)[i] !=  self.position_taupe and self.est_vivante() :
+                self.gridM[self.position_taupe] = -1
     
     # Mettre à jour grille(apparition de trois terriers vides puis générer une taupe)
     # terrier vide : 0
