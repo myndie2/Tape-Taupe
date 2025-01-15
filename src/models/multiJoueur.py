@@ -30,3 +30,8 @@ class MultiPlayer:
         # utilisation du modulo pour gérer la transition entre la fin et le début de la liste de manière automatique, sans besoin de vérifier manuellement si on dépasse la longueur
         self.current_player_index = (self.current_player_index + 1) % len(self.players)
         return self.players[self.current_player_index]
+
+    # retourne les scores par joueurs
+    def getPlayerScores(self) -> dict:
+        # on génère un dictionnaire {joueur:score}
+        return {player.name: player.score for player in self.players}
