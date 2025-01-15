@@ -8,5 +8,8 @@ class MultiPlayer:
         self.players = [Player(name=name, timer=timer) for name in player_names]  # Crée les joueurs à partir des noms
         self.current_player_index = 0  # Le premier joueur commence
 
+    # retourne le joueur dont c'est le tour
+    def getCurrentPlayer(self) -> Player:
+        return self.players[self.current_player_index]
 
 
