@@ -13,3 +13,20 @@ class MultiPlayer:
         return self.players[self.current_player_index]
 
 
+
+    # compare le score des joueurs et retourne le gagnant (celui avec le score le plus élevé)
+    def compareScores(self) -> Player:
+        # Initialise le joueur gagnant comme étant le premier de la liste
+        gagnant = self.players[0]
+        # on cherche le joueur ayant le score le plus élevé
+        for player in self.players:
+            if player.score > gagnant.score:
+                gagnant = player
+        return gagnant
+
+    # alterne les tours entre les joueurs et retourne le joueur 
+    def update(self) -> Player:
+        # Passer au joueur suivant
+        # utilisation du modulo pour gérer la transition entre la fin et le début de la liste de manière automatique, sans besoin de vérifier manuellement si on dépasse la longueur
+        self.current_player_index = (self.current_player_index + 1) % len(self.players)
+        return self.players[self.current_player_index]
