@@ -56,7 +56,13 @@ def main():
     if player.life == 0 :
         interface.show_loser()
         time.sleep(3)
-        
+    else : 
+        interface.show_finish()
+        time.sleep(3)
+    player.calculateStatAveragePlayerSpeed()
+    player.calculateStatPercentageSuccessPlayer()
+    interface.show_stats()
+
         
 
                 
