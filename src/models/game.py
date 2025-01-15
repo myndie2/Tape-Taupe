@@ -8,10 +8,17 @@ class Game :
     # Niveau actuel 
     currentLevel : int 
 
-    # Indique si la partie est multiplayer
+    # Indique si le nombre de joueurs de la partie
     nbPlayer : int 
 
-    
+    def __init__(self) :
+        self.currentScore = 0
+        self.remainingLife = 3
+        self.currentLevel = 1
+        self.nbPlayer = input()
+
+
+
 
 
 

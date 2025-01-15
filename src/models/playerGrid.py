@@ -3,17 +3,17 @@ import cv2
 import numpy as np
 from camera import Camera
 
-import cv2
 
 class GridPlayer:
     def __init__(self):
         # Create an instance of Camera
         self.camera = Camera()
-
-    def create_grid(self):
-        # Configuration of individual ArUco markers (IDs 0, 9, 13).
+        # Configuration of individual ArUco markers.
+        id1 = input("Enter the first ArUco marker ID: ")
+        id2 = input("Enter the second ArUco marker ID: ") 
+        id3 = input("Enter the third ArUco marker ID: ")
         # No need to use GridBoard_create; this function serves to set expected IDs.
-        self.expected_ids = [0, 9, 13]
+        self.expected_ids = [id1, id2, id3]
         print("Grid created with markers:", self.expected_ids)
 
     def is_one_aruco_hidden(self, detected_ids):

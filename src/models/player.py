@@ -15,8 +15,8 @@ class Player:
     life: int
 
     # Initialisation du joueur
-    def _init_(self, name: str, score: int, life: int):
-        self.name = name
+    def _init_(self, score: int, life: int):
+        self.name = input("Entrez votre nom: ")
         self.score = 0
         self.life = 3
         self.stats = { # dictionnaire

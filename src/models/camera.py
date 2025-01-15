@@ -42,6 +42,7 @@ class Camera:
 
 def main():
     camera = Camera()
+    frame = cv2.flip(frame,1)
 
     while True:
         # Capture frame-by-frame
