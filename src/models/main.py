@@ -54,6 +54,8 @@ def main():
                     player.lifeLess()
 
     if player.life == 0 :
+        interface.show_loser()
+        time.sleep(3)
         
         
 
