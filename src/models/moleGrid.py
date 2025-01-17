@@ -35,6 +35,7 @@ class MoleGrid:
         # générer un entier aléatoire entre 0 et 2 pour déterminer la position de la taupe dans la grille
         self.position_mole = np.random.randint(0, 3)  # 3 est exclu
         self.gridM[self.position_mole] = 1  # Ajouter une taupe (valeur 1) à la position choisie
+        return self.position_mole
 
     # Modifier l'état de la taupe en "morte"
     def toBeTap(self):
@@ -42,7 +43,7 @@ class MoleGrid:
         ret, frame = self.camera.captureImg()
         if not ret:
             print("Impossible de recevoir une nouvelle frame")
-            return
+            return False
 
         # Obtenez les identifiants des ArUco détectés par la caméra
         is_aruco_detected, marker_corners, marker_ids = self.camera.detectAruco(frame)
@@ -58,6 +59,8 @@ class MoleGrid:
         if position == self.position_mole and self.is_alive():
             self.gridM[self.position_mole] = -1
             self.nb_mole_dead += 1
+            return True
+        return False
 
     # Mettre à jour la grille (apparition de trois terriers vides puis générer une taupe)
     # terrier vide : 0
@@ -68,6 +71,7 @@ class MoleGrid:
                 self.gridM[self.position_mole] = 0
         self.randomAppear()
         self.nb_mole += 1
+        return self.gridM
 
 
 

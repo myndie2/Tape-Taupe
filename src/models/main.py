@@ -22,21 +22,16 @@ def main():
 
     # Affichage de bienvenue dans le jeu puis afficahge de l'interafce avec la grille
     while timer.start_time == None :
-        if image is None:
-            print("Erreur : Impossible de charger l'image de fond.")
-        else:
-            # Afficher l'écran de bienvenue
-            image = Interface.welcome(image)
-            # Charger l'image de jeu de base
-            image_path2 = "imageSolo.png"  # Chemin vers l'image de fond de jeu
-            image = Interface.show_grid(image_path2)
-
+        image = Interface.welcome(image)
+        # Charger l'image de jeu de base
+        image_path2 = "imageSolo.png"  # Chemin vers l'image de fond de jeu
+        image = Interface.show_grid(image_path2)
 
         # Lancer le chronomètre dès qu'une taupe apparait  
         timer.startlimit()
         moleGrid.updateGrid()
         while timer.current_mole_time != 120 or player.life != 0:
-            while moleGrid.toBeTap() or player.lifeLess()==None : 
+            while player.tapMole(gridplayer.is_one_aruco_hidden(), moleGrid.position_mole ) == True or player.lifeLess()==None : #si la position du aruco correspond a la place de la taupe apparu ou si une vie a été perdue
                 moleGrid.updateGrid()
                 gridplayer.run()
                 if gridplayer.is_one_aruco_hidden()==True and gridplayer.position== moleGrid.position_mole:

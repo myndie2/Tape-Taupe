@@ -33,9 +33,10 @@ class Player:
     # Réduire le nombre de vies du joueur
     def lifeLess(self) -> int | None:
         self.life = self.life - 1
+        return self.life
 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
-    def tapMole(self, hidden_id: int, mole_position: int) -> bool:
+    def tapMole(self, hidden_id: int, mole_position: int) -> bool: #si la position du aruco correspond a la place de la taupe apparu
     # Capture une image depuis la caméra
         ret, frame = Camera.captureImg()
         if not ret:
@@ -74,6 +75,7 @@ class Player:
     # Incrémentation du nombre de taupe
     def incrementMoles(self):
         self.stats["total_moles_tapees"] += 1
+        return self.stats["total_moles_tapees"]
 
 
     # Générer les statistique du joueur à la fin du jeu (vitesse moyenne )
