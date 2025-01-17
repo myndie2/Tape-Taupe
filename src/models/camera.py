@@ -1,7 +1,7 @@
 import cv2
 
 class Camera:
-    def __init__(self, cam_id=0):
+    def __init__(self, cam_id=1):
         # Configurer la caméra et le flux vidéo au démarrage du jeu.
         self.camera = cv2.VideoCapture(cam_id)
         if not self.camera.isOpened():
@@ -42,6 +42,7 @@ class Camera:
 
 def main():
     camera = Camera()
+    frame = cv2.flip(frame,1)
 
     while True:
         # Capture frame-by-frame
