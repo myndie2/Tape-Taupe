@@ -1,4 +1,3 @@
-
 import numpy as np 
 from camera import Camera
 
