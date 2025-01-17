@@ -15,7 +15,7 @@ class Player:
     life: int
 
     # Initialisation du joueur
-    def _init_(self, score: int, life: int):
+    def __init__(self, score: int, life: int):
         self.name = input("Entrez votre nom: ")
         self.score = 0
         self.life = 3
@@ -31,11 +31,11 @@ class Player:
         return self.score
     
     # Réduire le nombre de vies du joueur
-    def lifeLess(self):
+    def lifeLess(self) -> int | None:
         self.life = self.life - 1
 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
-    def tapMole(self, position: int, mole_position: int) -> bool:
+    def tapMole(self, hidden_id: int, mole_position: int) -> bool:
     # Capture une image depuis la caméra
         ret, frame = Camera.captureImg()
         if not ret:

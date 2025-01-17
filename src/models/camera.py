@@ -39,31 +39,3 @@ class Camera:
     def release(self):
         # When everything done, release the capture
         self.camera.release()
-
-def main():
-    camera = Camera()
-    frame = cv2.flip(frame,1)
-
-    while True:
-        # Capture frame-by-frame
-        ret, frame = camera.captureImg()
-        if not ret:
-            break
-
-        # Vérification si un marqueur ArUco est visible
-        is_aruco_detected, marker_corners, marker_ids = camera.detectAruco(frame)
-        print("Détection ArUco:", is_aruco_detected)
-        if is_aruco_detected:
-            cv2.putText(frame, "Aruco detecté", (75, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-            cv2.aruco.drawDetectedMarkers(frame, marker_corners, marker_ids)
-
-        # Display the resulting frame
-        cv2.imshow('frame', frame)
-        if cv2.waitKey(1) == ord('q'):
-            break
-
-    camera.release()
-    cv2.destroyAllWindows()
-
-if __name__ == "__main__":
-    main()

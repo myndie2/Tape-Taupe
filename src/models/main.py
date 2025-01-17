@@ -1,4 +1,3 @@
-from camera import Camera
 from moleGrid import MoleGrid
 from player import Player
 from playerGrid import GridPlayer
@@ -19,54 +18,58 @@ def main():
     gridplayer = GridPlayer()
     moleGrid = MoleGrid()
     timer = Timer()
-    camera = Camera()
+
 
     # Affichage de bienvenue dans le jeu puis afficahge de l'interafce avec la grille
     while timer.start_time == None :
-        welcome = Interface.welcome(image)
-        time.sleep(3)
-        # Charger l'image de jeu de base
-        image_path2 = "imageSolo.png"  # Chemin vers l'image de fond de jeu
-        image = Interface.show_grid(image_path2)
+        if image is None:
+            print("Erreur : Impossible de charger l'image de fond.")
+        else:
+            # Afficher l'écran de bienvenue
+            image = Interface.welcome(image)
+            # Charger l'image de jeu de base
+            image_path2 = "imageSolo.png"  # Chemin vers l'image de fond de jeu
+            image = Interface.show_grid(image_path2)
 
 
-    # Lancer le chronomètre dès qu'une taupe apparait  
-    timer.startlimit()
-    moleGrid.updateGrid()
-    while timer.current_mole_time != 120 or player.life != 0:
-        while moleGrid.toBeTap() or player.lifeLess() : 
-            moleGrid.updateGrid()
-            gridplayer.run()
-            if gridplayer.is_one_aruco_hidden()==True and gridplayer.position== moleGrid.position_mole:
-                Interface.show_hammer(image, moleGrid.position_mole)
-                timer.sleep(3)
-                player.addPoints()
-                Interface.show_score(player.score, image)
-                Interface.show_mole_dead(image, moleGrid.position_mole)
-                timer.sleep(3)
-                moleGrid.toBeTap()
-            elif gridplayer.is_one_aruco_hidden()==True and gridplayer.position!= moleGrid.position_mole:
-                Interface.show_hammer(image, gridplayer.position)
-                timer.sleep(3)
-                Interface.show_life(image, player.life)
-                timer.sleep(3)
-                player.lifeLess()
-            else : 
-                Interface.show_life(image,player.life)
-                timer.sleep(3)
-                player.lifeLess()
+        # Lancer le chronomètre dès qu'une taupe apparait  
+        timer.startlimit()
+        moleGrid.updateGrid()
+        while timer.current_mole_time != 120 or player.life != 0:
+            while moleGrid.toBeTap() or player.lifeLess()==None : 
+                moleGrid.updateGrid()
+                gridplayer.run()
+                if gridplayer.is_one_aruco_hidden()==True and gridplayer.position== moleGrid.position_mole:
+                    Interface.show_hammer(image, moleGrid.position_mole)
+                    timer.sleep(3)
+                    player.addPoints()
+                    Interface.show_score(player.score, image)
+                    Interface.show_mole_dead(image, moleGrid.position_mole)
+                    timer.sleep(3)
+                    moleGrid.toBeTap()
+                elif gridplayer.is_one_aruco_hidden()==True and gridplayer.position!= moleGrid.position_mole:
+                    Interface.show_hammer(image, gridplayer.position)
+                    timer.sleep(3)
+                    Interface.show_life(image, player.life)
+                    timer.sleep(3)
+                    player.lifeLess()
+                else : 
+                    Interface.show_life(image,player.life)
+                    timer.sleep(3)
+                    player.lifeLess()
 
-    if player.life == 0 :
-        Interface.show_loser()
-        time.sleep(3)
-    else : 
-        Interface.show_finish()
-        time.sleep(3)
-    player.calculateStatAveragePlayerSpeed()
-    player.calculateStatPercentageSuccessPlayer()
-    Interface.show_stats()
+        if player.life == 0 :
+            Interface.show_loser()
+            time.sleep(3)
+        else : 
+            Interface.show_finish()
+            time.sleep(3)
+        player.calculateStatAveragePlayerSpeed()
+        player.calculateStatPercentageSuccessPlayer()
+        Interface.show_stats()
 
-main()
+if __name__ == "__main__":
+    main()
 
 # if __name__ == "__main__":
 #     # Charger l'image de base et l'écran de bienvenue
