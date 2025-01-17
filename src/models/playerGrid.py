@@ -1,7 +1,5 @@
 import cv2
-import numpy as np
 from camera import Camera
-from game import Game
 
 class GridPlayer:
     def __init__(self):
@@ -13,7 +11,7 @@ class GridPlayer:
         id3 = input("Enter the third ArUco marker ID: ")
         # No need to use GridBoard_create; this function serves to set expected IDs.
         self.expected_ids = [int(id1), int(id2), int(id3)]
-        self.remainingLife = 3  # Initialisation des vies restantes
+
         print("Grid created with markers:", self.expected_ids)
 
     def is_one_aruco_hidden(self, detected_ids):
@@ -29,8 +27,7 @@ class GridPlayer:
         
         if hidden_count > 1:  # Si plus d'un ArUco est caché, on arrête la recherche
             print("Multiple ArUco markers are hidden. Losing one life.")
-            self.remainingLife -= 1  # Enlever une vie
-            print(f"Lives remaining: {self.remainingLife}")
+            #Player.lifeLess() # Enlever une vie
             return None
         
         if hidden_count == 1:

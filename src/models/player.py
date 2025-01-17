@@ -1,6 +1,6 @@
 from timer import Timer
 from camera import Camera
-from playerGrid import PlayerGrid
+from playerGrid import GridPlayer
 from moleGrid import MoleGrid
 
 class Player:
@@ -35,39 +35,39 @@ class Player:
         self.life = self.life - 1
 
     # Gérer l'action du joueur l'orsqu'il cache un arUco
-    def tapMole(self, position: int, mole_position: int) -> bool:  #bool utile pour faire apparaitre taupe morte ou nouvelle taupe
-        # position = là ou l'utilisateur tape
-        # mole_position = position de la taupe 
-     
-        # Capture une image depuis la caméra
-        ret, frame = camera.captureImg()  
-        # Détecter les ArUco dans l'image
-        is_aruco_detected, marker_corners, marker_ids = playerGrid.camera.detectAruco(frame)
+    def tapMole(self, position: int, mole_position: int) -> bool:
+    # Capture une image depuis la caméra
+        ret, frame = Camera.captureImg()
+        if not ret:
+            print("Error capturing image.")
+            return False
 
-        # Vérifier si un seul ArUco est caché
+        # Détecter les ArUco dans l'image
+        is_aruco_detected, marker_corners, marker_ids = Camera.detectAruco(frame)
         detected_ids = marker_ids.flatten() if marker_ids is not None else []
-        if not playerGrid.is_one_aruco_hidden(detected_ids):
+
+        # Vérifier si exactement un ArUco est caché
+        hidden_id = GridPlayer.is_one_aruco_hidden(detected_ids)
+        if hidden_id is None:
             self.lifeLess()
             self.stats["errors"] += 1
             return False
-        
-        # Identifier la position cachée
-        hidden_ids = set(playerGrid.expected_ids) - set(detected_ids)
-        
-        position = hidden_ids.pop()  # Récupérer l'ID de l'ArUco caché
-        timer.updateTimes()
 
-
-        reaction_time = self.timer.calculateInterval()
+        # Mettre à jour les statistiques
+        Timer.updateTimes()
+        reaction_time = Timer.calculateInterval()
         self.stats["reaction_times"].append(reaction_time)
 
-        if position == mole_position: # l'utilisateur tape la bonne taupe
+        # Vérifier si la position cachée correspond à la taupe
+        if hidden_id == mole_position:  # Bonne taupe
             self.addPoints()
             self.incrementMoles()
+            print(f"Correct! Hidden ArUco ID {hidden_id} matches the mole position {mole_position}.")
             return True
-        else:   # l'utilisateur tape la mauvaise taupe
+        else:  # Mauvaise taupe
             self.lifeLess()
             self.stats["errors"] += 1
+            print(f"Wrong! Hidden ArUco ID {hidden_id} does not match the mole position {mole_position}.")
             return False
 
  
@@ -92,5 +92,5 @@ class Player:
             return 0.0
         
         # Calcul du pourcentage de réussite basé sur les taupes correctement tapée
-        return (self.stats["total_moles_tapees"] / moleGrid.nb_mole) * 100
+        return (self.stats["total_moles_tapees"] / MoleGrid.nb_mole) * 100
         # (self.stats["total_moles_tapees"] / self.stats["nombre total de taupes"]) * 100
