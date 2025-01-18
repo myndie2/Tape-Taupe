@@ -355,7 +355,7 @@ class Interface:
             cv2.imshow("Game Base", frame)
 
             # Mettre à jour le score (simuler une modification pour le test)
-            score += 1  # Ceci est un exemple, à remplacer par une mise à jour réelle
+            #score += 1  # Ceci est un exemple, à remplacer par une mise à jour réelle
 
             # Attendre 500 ms (ajuster pour la fréquence de mise à jour)
             if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé

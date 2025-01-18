@@ -2,6 +2,7 @@ from timer import Timer
 from camera import Camera
 from playerGrid import GridPlayer
 from moleGrid import MoleGrid
+from typing import Optional
 
 class Player:
 
@@ -31,7 +32,7 @@ class Player:
         return self.score
     
     # Réduire le nombre de vies du joueur
-    def lifeLess(self) -> int | None:
+    def lifeLess(self) -> Optional[int]:
         self.life = self.life - 1
         return self.life
 
