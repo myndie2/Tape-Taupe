@@ -1,18 +1,15 @@
-import numpy as np 
+import numpy as np
 from camera import Camera
 from playerGrid import GridPlayer
 
-class MoleGrid: 
+class MoleGrid:
     # index de la taupe dans la grille
     position_mole: int
-    
-    # Compteur du nombre de taupes qui apparaissent 
-    nb_mole: int 
-
+    # Compteur du nombre de taupes qui apparaissent
+    nb_mole: int
     # Compteur du nombre de taupes mortes
     nb_mole_dead: int
-
-    # initialisation d'une grille remplie de terriers vides (valeur 0) 
+    # initialisation d'une grille remplie de terriers vides (valeur 0)
     def __init__(self):
         self.gridM = [0, 0, 0]
         self.position_mole = 3
@@ -20,7 +17,7 @@ class MoleGrid:
         self.nb_mole_dead = 0
         self.camera = Camera()
 
-    # indiquer l'état de la taupe 
+    # indiquer l'état de la taupe
     # true : taupe vivante (1)
     # false : taupe morte (-1)
     def is_alive(self):
@@ -44,17 +41,13 @@ class MoleGrid:
         if not ret:
             print("Impossible de recevoir une nouvelle frame")
             return False
-
         # Obtenez les identifiants des ArUco détectés par la caméra
         is_aruco_detected, marker_corners, marker_ids = self.camera.detectAruco(frame)
         detected_ids = marker_ids.flatten() if marker_ids is not None else []
-
         # Créez une instance de GridPlayer
         grid_player = GridPlayer()
-
         # Utilisez la méthode is_one_aruco_hidden pour vérifier les ArUco cachés
         hidden_id, position = grid_player.is_one_aruco_hidden()
-
         # Vérifiez que la taupe est vivante et tapée
         if position == self.position_mole and self.is_alive():
             self.gridM[self.position_mole] = -1
@@ -72,7 +65,6 @@ class MoleGrid:
         self.randomAppear()
         self.nb_mole += 1
         return self.gridM
-
 
 
 
