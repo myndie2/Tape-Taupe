@@ -1,33 +1,29 @@
 import cv2
 import numpy as np
 
+#Classe permettant de gérer l'interface graphique du jeu.
 class Interface:
-    # Fonction pour afficher l'image de base
+    # Fonction pour afficher fond vert de base
     @staticmethod
     def show_grid(image_path):
-        # Charger l'image principale
         image = cv2.imread(image_path)
         return image
 
     @staticmethod
-    def show_life(image, lives_count):
-        # Charger l'image des vies
+    def show_life(image, lives_count):#Affichage des vies
         overlay_image = cv2.imread("vie.png", cv2.IMREAD_UNCHANGED)
-        # Redimensionner l'image des vies
         overlay_image = cv2.resize(overlay_image, (50, 50))
         h, w = overlay_image.shape[:2]
-        # Positions des vies
         positions = [
-            (500, 615), # Première vie
-            (559, 615), # Deuxième vie
-            (617, 615), # Troisième vie
+            (500, 615), # position p1ere vie
+            (559, 615), # 2eme
+            (617, 615), # 3eme
         ]
         for i in range(lives_count):
             x, y = positions[i]
-            # Vérification si l'image contient une couche alpha (transparence)
             if overlay_image.shape[2] == 4:
-                alpha_mask = overlay_image[:, :, 3] / 255.0 # Normaliser la transparence
-                for c in range(3): # Appliquer pour les canaux RGB
+                alpha_mask = overlay_image[:, :, 3] / 255.0
+                for c in range(3):
                     image[y:y+h, x:x+w, c] = (
                         overlay_image[:, :, c] * alpha_mask +
                         image[y:y+h, x:x+w, c] * (1 - alpha_mask)
@@ -37,44 +33,37 @@ class Interface:
         return image
 
     @staticmethod
-    def show_mole(image, index):
-        # Charger l'image de la taupe
+    def show_mole(image, index):# afficher image de la taupe
         mole_image = cv2.imread("taupe.png", cv2.IMREAD_UNCHANGED)
-        # Redimensionner l'image des vies
         mole_image = cv2.resize(mole_image, (230, 230))
         h, w = mole_image.shape[:2]
-        # Dimensions fixes des positions
         positions = [
-            (185, 245), # Position pour l'indice 1
-            (490, 245), # Position pour l'indice 2
-            (783, 245), # Position pour l'indice 3
+            (185, 245), # Position taupe pour l'indice 1
+            (490, 245), # Position taupe pour l'indice 2
+            (783, 245), # Position taupe pour l'indice 3
         ]
         # Sélectionner la position correspondant à l'indice
         if index not in [0, 1, 2]:
             print("Erreur : L'indice doit être 0, 1 ou 2.")
             return image
         x, y = positions[index]
-        # Superposer l'image de la taupe avec transparence
-        if mole_image.shape[2] == 4: # Si l'image de la taupe a une couche alpha
-            alpha_mask = mole_image[:, :, 3] / 255.0 # Normaliser la transparence
-            for c in range(3): # Appliquer pour les canaux RGB
+        if mole_image.shape[2] == 4:
+            alpha_mask = mole_image[:, :, 3] / 255.0
+            for c in range(3):
                 image[y:y+h, x:x+w, c] = (
                     mole_image[:, :, c] * alpha_mask +
                     image[y:y+h, x:x+w, c] * (1 - alpha_mask)
                 )
         else:
-            # Si l'image de la taupe n'a pas de transparence, on peut la placer directement
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
-
+    
+    # Afficher l'image de la taupe morte
     @staticmethod
     def show_mole_dead(image, index):
-        # Charger l'image de la taupe
         mole_image = cv2.imread("taupeMorte.png", cv2.IMREAD_UNCHANGED)
-        # Redimensionner l'image des vies
         mole_image = cv2.resize(mole_image, (230, 230))
         h, w = mole_image.shape[:2]
-        # Dimensions fixes des positions
         positions = [
             (185, 245), # Position pour l'indice 1
             (490, 245), # Position pour l'indice 2
@@ -85,16 +74,14 @@ class Interface:
             print("Erreur : L'indice doit être 0, 1 ou 2.")
             return image
         x, y = positions[index]
-        # Superposer l'image de la taupe avec transparence
-        if mole_image.shape[2] == 4: # Si l'image de la taupe a une couche alpha
-            alpha_mask = mole_image[:, :, 3] / 255.0 # Normaliser la transparence
-            for c in range(3): # Appliquer pour les canaux RGB
+        if mole_image.shape[2] == 4:
+            alpha_mask = mole_image[:, :, 3] / 255.0
+            for c in range(3):
                 image[y:y+h, x:x+w, c] = (
                     mole_image[:, :, c] * alpha_mask +
                     image[y:y+h, x:x+w, c] * (1 - alpha_mask)
                 )
         else:
-            # Si l'image de la taupe n'a pas de transparence, on peut la placer directement
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
 

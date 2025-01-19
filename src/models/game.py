@@ -1,3 +1,5 @@
+#Classe à supprimer mais en discussion avec l'équipe pour savoir si on la garde ou pas
+
 class Game : 
     # Score actuel du joueur
     currentScore : int 

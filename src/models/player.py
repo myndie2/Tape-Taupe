@@ -4,14 +4,15 @@ from timer import Timer
 from playerGrid import GridPlayer
 from moleGrid import MoleGrid
 
+# La classe Player permet de gérer les actions d'un joueur:
+# Ajouter des points, réduire le nombre de vies, gérer l'action du joueur lorsqu'il cache un ArUco
+# incrémenter le nombre de taupes, calculer les statistiques du joueur à la fin du jeu.
+
 class Player:
-    # nom du joueur
     name: str
-    # score du joueur
     score: int
-    # nombre de vie restante (3 vies au total)
-    life: int
-    # Initialisation du joueur
+    life: int #3 vies initialement
+
     def __init__(self, score: int, life: int):
         self.name = input("Entrez votre nom: ")
         self.score = 0
@@ -22,17 +23,17 @@ class Player:
             "total_moles_tapees": 0,
         }
 
-    # Ajouter des points au score du joueur
+    # Ajouter des points au score
     def addPoints(self) -> int:
         self.score = self.score + 10
         return self.score
 
-    # Réduire le nombre de vies du joueur
+    # Réduire le nombre de vies
     def lifeLess(self) -> Optional[int]:
         self.life -= 1
         return self.life
 
-    # Gérer l'action du joueur lorsqu'il cache un ArUco
+    # Taper la taupe lorsqu'il cache un ArUco
     def tapMole(self, camera: Camera, grid_player: GridPlayer, mole_position: int) -> bool:  # si la position de l'ArUco correspond à la place de la taupe apparue
         # Capture une image depuis la caméra
         ret, frame = camera.captureImg()
@@ -65,23 +66,19 @@ class Player:
             print(f"Wrong! Hidden ArUco ID {hidden_id} does not match the mole position {mole_position}.")
             return False
 
-    # Incrémentation du nombre de taupes
+    # rajout nombre de taupes
     def incrementMoles(self):
         self.stats["total_moles_tapees"] += 1
         return self.stats["total_moles_tapees"]
 
-    # Générer les statistiques du joueur à la fin du jeu (vitesse moyenne)
+    #Statistiques du joueur à la fin du jeu (vitesse moyenne)
     def calculateStatAveragePlayerSpeed(self) -> float:
-        # si il n'y a pas de temps de réaction enregistré, on retourne 0.0
         if not self.stats["reaction_times"]:
-            return 0.0
-        # calcul de la vitesse moyenne de réaction
+            return 0.0#pas de temps enregistrer
         return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
 
-    # Générer les statistiques du joueur à la fin du jeu. Calcul du pourcentage de réussite
+    # Statistiques du joueur à la fin du jeu (pourcentage de réussite)
     def calculateStatPercentageSuccessPlayer(self) -> float:
-        # si il n'y a pas de taupes qui ont été touchées (échec), on retourne 0.0
-        if self.stats["total_moles_tapees"] == 0:
+        if self.stats["total_moles_tapees"] == 0:#aucune taupe tapée
             return 0.0
-        # Calcul du pourcentage de réussite basé sur les taupes correctement tapées
         return (self.stats["total_moles_tapees"] / MoleGrid.nb_mole) * 100

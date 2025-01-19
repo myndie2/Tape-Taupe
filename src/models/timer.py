@@ -1,5 +1,6 @@
 import time
 
+# La classe Timer permettant de gérer le chronomètre du jeu et de calculer la vitesse moyenne du joueur qui servira aux statistiques de celui-ci.
 class Timer:
 
     # temps ou la taupe précédente à été tapée
@@ -20,35 +21,29 @@ class Timer:
 
     # démarrage du chronomètre
     def startlimit(self):
-        # démarrage du chronomètre
         self.start_time = time.time()
 
-    # calcule le temps écoulé
+    # calcule le temps écoulé depuis le début du niveau
     def timelimit(self) -> float:
-        # retoune 0.0 si le chronomètre n'a pas démarré 
         if self.start_time is None:
-            return 0.0
-        # retourne le temps écoulé depuis le début du niveau
+            return 0.0#chrono n'a pas demarré
         return time.time() - self.start_time
     
 
     # Calcule la vitesse moyenne du joueur (temps moyen entre deux taupes tapées)
     def calculateAverageSpeed(self) -> float:
-        # si aucune taupe à été tapée, on retourne 0.0
         if not self.stock_intervals:
-            return 0.0
-        # calcul du temps moyen entre deux taupes tapées
+            return 0.0 #aucune taupe n'a été tapée
         return sum(self.stock_intervals) / len(self.stock_intervals)
     
 
     # Calcule l'intervalle entre le moment où la taupe précédente a été tapée et le moment où la taupe actuelle a été tapée
     def calculateInterval(self) -> float:
-        # si aucune taupe a été tapée, on retourne 0.0
         if self.last_mole_time is None or self.current_mole_time is None:
-            return 0.0
+            return 0.0 #aucune taupe a été tapée
         return self.current_mole_time - self.last_mole_time
     
-    # Met à jour les temps pour la taupe actuelle et la taupe précédente et on stocke l'intervalle 
+    # Met à jour les temps pour la taupe actuelle et la taupe précédente 
     def updateTimes(self):
         if self.current_mole_time is not None:
             # on sauvegarde l'ancien temps dans last_mole_time
@@ -57,9 +52,9 @@ class Timer:
         # Ajouter l'intervalle à la liste stock_intervals
         if self.last_mole_time is not None:
             interval = self.calculateInterval()
-            self.stock_intervals.append(interval)
+            self.stock_intervals.append(interval)#stocke intervalle
 
-    #  Réinitialise les variables du chronomètre pour un nouveau niveau
+    #  Réinitialisation des chronoes pour un nouveau niveau
     def reset(self):
         self.last_mole_time = None
         self.current_mole_time = None
