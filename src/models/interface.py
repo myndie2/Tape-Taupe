@@ -85,16 +85,13 @@ class Interface:
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
 
+    # Afficher l'image du marteau
     @staticmethod
     def show_hammer(image, index):
-        # Charger l'image du marteau
         hammer_image = cv2.imread("hammer.png", cv2.IMREAD_UNCHANGED)
-        # Redimensionner l'image du marteau
         hammer_image = cv2.resize(hammer_image, (360, 300))
-        # Convertir en BGRA si nécessaire
         if hammer_image.shape[2] == 3:
             hammer_image = cv2.cvtColor(hammer_image, cv2.COLOR_BGR2BGRA)
-        # Rendre le blanc transparent
         lower_white = np.array([200, 200, 200, 0])
         upper_white = np.array([255, 255, 255, 255])
         mask = cv2.inRange(hammer_image, lower_white, upper_white)
@@ -105,17 +102,13 @@ class Interface:
             (490, 200), # Position pour l'indice 2
             (783, 200), # Position pour l'indice 3
         ]
-        # Vérifier si l'indice est valide
         if index not in [0, 1, 2]:
             print("Erreur : L'indice doit être 0, 1 ou 2.")
             return image
-        # Récupérer la position correspondante
         x, y = positions[index]
         # Effectuer l'animation de rotation
-        for angle in range(-20, 20, 5): # Animation de -30% à +30% par pas de 5
-            # Créer une copie de l'image de fond
+        for angle in range(-20, 20, 5): 
             frame = image.copy()
-            # Appliquer la rotation
             h, w = hammer_image.shape[:2]
             center = (w // 2, h // 2)
             rotation_matrix = cv2.getRotationMatrix2D(center, angle, scale=1.0)
@@ -123,175 +116,135 @@ class Interface:
                 hammer_image, rotation_matrix, (w, h), flags=cv2.INTER_LINEAR,
                 borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)
             )
-            # Récupérer la couche alpha mise à jour
             alpha_channel = rotated_hammer[:, :, 3]
             # Superposer l'image du marteau avec transparence
-            for c in range(3): # Pour chaque canal de couleur (B, G, R)
+            for c in range(3): 
                 frame[y:y+h, x:x+w, c] = (
                     rotated_hammer[:, :, c] * (alpha_channel / 255.0) +
                     frame[y:y+h, x:x+w, c] * (1 - (alpha_channel / 255.0))
                 )
-            # Afficher l'image mise à jour dans la fenêtre principale
             cv2.imshow("Game Base", frame)
-            # Attendre un moment pour animer la rotation
             if cv2.waitKey(50) & 0xFF == ord('q'): # Quitter si 'q' est pressé
                 break
-        # Retourner l'image mise à jour après l'animation
         return image
 
     @staticmethod
+    # Afficher welcome 
     def welcome(image, text="WELCOME"):
-        # Récupérer les dimensions de l'image
         height, width = image.shape[:2]
-        # Paramètres pour l'effet d'agrandissement
         font = cv2.FONT_HERSHEY_TRIPLEX
-        color = (42, 42, 165) # Marron en BGR
+        color = (42, 42, 165)
         thickness = 5
-        font_scale = 1 # Taille initiale du texte
-        max_font_scale = 5 # Taille maximale du texte
-        growth_rate = 0.2 # Vitesse d'agrandissement
-        # Compteur de frames (environ 20 frames par seconde)
+        font_scale = 1
+        max_font_scale = 5 
+        growth_rate = 0.2 
         frame_count = 0
-        max_frames = 60 # Afficher pendant 3 secondes (60 frames à 20 fps)
+        max_frames = 60
         while frame_count < max_frames:
-            # Copier l'image de fond pour ne pas la modifier directement
             frame = image.copy()
-            # Calculer la taille du texte pour le centrer
+            # centrer le texte
             text_size = cv2.getTextSize(text, font, font_scale, thickness)[0]
             text_x = (width - text_size[0]) // 2
             text_y = (height + text_size[1]) // 2
-            # Ajouter le texte sur l'image
             cv2.putText(frame, text, (text_x, text_y), font, font_scale, color, thickness)
-            # Afficher l'image dans la fenêtre déjà ouverte
             cv2.imshow("Game Base", frame)
             # Agrandir progressivement le texte
             font_scale += growth_rate
             if font_scale > max_font_scale:
                 font_scale = max_font_scale
-            # Attendre 50 ms avant de mettre à jour
+            # arrêter l'affichage lorsque q est pressé
             if cv2.waitKey(50) & 0xFF == ord('q'):
                 break
-            # Incrémenter le compteur de frames
             frame_count += 1
         return image
 
+    # Afficher Finish pour la fin de la partie
     @staticmethod
     def show_finish(image, text="FINISH"):
-        # Récupérer les dimensions de l'image
         height, width = image.shape[:2]
-        # Paramètres pour l'effet d'agrandissement
         font = cv2.FONT_HERSHEY_TRIPLEX
-        color = (42, 42, 165) # Marron en BGR
+        color = (42, 42, 165) 
         thickness = 5
-        font_scale = 1 # Taille initiale du texte
-        max_font_scale = 5 # Taille maximale du texte
-        growth_rate = 0.2 # Vitesse d'agrandissement
-        # Compteur de frames (environ 20 frames par seconde)
+        font_scale = 1 
+        max_font_scale = 5 
+        growth_rate = 0.2 
         frame_count = 0
-        max_frames = 60 # Afficher pendant 3 secondes (60 frames à 20 fps)
+        max_frames = 60 
         while frame_count < max_frames:
-            # Copier l'image de fond pour ne pas la modifier directement
             frame = image.copy()
-            # Calculer la taille du texte pour le centrer
+            # Centrer le texte
             text_size = cv2.getTextSize(text, font, font_scale, thickness)[0]
             text_x = (width - text_size[0]) // 2
             text_y = (height + text_size[1]) // 2
-            # Ajouter le texte sur l'image
             cv2.putText(frame, text, (text_x, text_y), font, font_scale, color, thickness)
-            # Afficher l'image dans la fenêtre déjà ouverte
             cv2.imshow("Game Base", frame)
             # Agrandir progressivement le texte
             font_scale += growth_rate
             if font_scale > max_font_scale:
                 font_scale = max_font_scale
-            # Attendre 50 ms avant de mettre à jour
+            # arrêter l'affichage lorsque q est pressé
             if cv2.waitKey(50) & 0xFF == ord('q'):
                 break
             # Incrémenter le compteur de frames
             frame_count += 1
         return image
 
+    # Afficher Loser lorsque la partie est perdue
     @staticmethod
     def show_loser(image, text="LOSER"):
-        # Récupérer les dimensions de l'image
         height, width = image.shape[:2]
-        # Paramètres pour l'effet d'agrandissement
         font = cv2.FONT_HERSHEY_TRIPLEX
-        color = (0, 0, 255) # Rouge en BGR
+        color = (0, 0, 255) 
         thickness = 5
-        font_scale = 1 # Taille initiale du texte
-        max_font_scale = 5 # Taille maximale du texte
-        growth_rate = 0.2 # Vitesse d'agrandissement
-        # Compteur de frames (environ 20 frames par seconde)
+        font_scale = 1 
+        max_font_scale = 5 
+        growth_rate = 0.2 
         frame_count = 0
-        max_frames = 60 # Afficher pendant 3 secondes (60 frames à 20 fps)
+        max_frames = 60 
         while frame_count < max_frames:
-            # Copier l'image de fond pour ne pas la modifier directement
             frame = image.copy()
-            # Calculer la taille du texte pour le centrer
+            # Centrer le texte
             text_size = cv2.getTextSize(text, font, font_scale, thickness)[0]
             text_x = (width - text_size[0]) // 2
             text_y = (height + text_size[1]) // 2
-            # Ajouter le texte sur l'image
             cv2.putText(frame, text, (text_x, text_y), font, font_scale, color, thickness)
-            # Afficher l'image dans la fenêtre déjà ouverte
             cv2.imshow("Game Base", frame)
             # Agrandir progressivement le texte
             font_scale += growth_rate
             if font_scale > max_font_scale:
                 font_scale = max_font_scale
-            # Attendre 50 ms avant de mettre à jour
+            # arrêter l'image lorsque q est pressé
             if cv2.waitKey(50) & 0xFF == ord('q'):
                 break
-            # Incrémenter le compteur de frames
             frame_count += 1
         return image
 
+    # Afichage du score 
     @staticmethod
     def show_score(score, image):
         position=(560, 583)
 
-        # Propriétés du texte
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 2
         color = (0, 0, 255)  # Rouge
         thickness = 3
 
         while True:
-            # Copier l'image de fond pour ne pas la modifier directement
             frame = image.copy()
-
             # Affichage du score
             text = str(score)
-
-            # Ecriture du texte sur l'image à la position spécifiée
             cv2.putText(frame, text, position, font, font_scale, color, thickness)
-
-            # Afficher l'image dans la fenêtre déjà ouverte
             cv2.imshow("Game Base", frame)
 
-            # Mettre à jour le score (simuler une modification pour le test)
-            #score += 1  # Ceci est un exemple, à remplacer par une mise à jour réelle
+            # Mettre à jour le score
 
-            # Attendre 500 ms (ajuster pour la fréquence de mise à jour)
             if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
                 break
 
 
-
-
-
-
-
-#Pour afficher le finish:
-            #image_path = "fondVert.png"  # Chemin vers l'image de fond de bienvenue
-            #image = cv2.imread(image_path)  # Charger l'image de fond
-
-
     if __name__ == "__main__":
-        # Charger l'image de base et l'écran de bienvenue
-        image_path = "fondVert.png"  # Chemin vers l'image de fond de bienvenue
-        image = cv2.imread(image_path)  # Charger l'image de fond
+        image_path = "fondVert.png"  
+        image = cv2.imread(image_path)  
 
         if image is None:
             print("Erreur : Impossible de charger l'image de fond.")
@@ -300,14 +253,14 @@ class Interface:
             image = welcome(image)
 
             # Charger l'image de jeu de base
-            image_path2 = "imageSolo.png"  # Chemin vers l'image de fond de jeu
+            image_path2 = "imageSolo.png"  
             image = show_grid(image_path2)
 
             if image is None:
                 print("Erreur : Impossible de charger l'image de fond.")
             else:
                 # Mettre à jour les vies et la taupe
-                lives_count = 3  # Modifiez cette valeur pour tester (1, 2 ou 3)
+                lives_count = 3  
                 image = show_life(image, 3)
                 image = show_mole(image, 1)
                 image = show_mole_dead(image, 2)
@@ -315,11 +268,11 @@ class Interface:
 
                 image = show_score(100, image)
 
-                image_path3 = "fondVert.png"  # Chemin vers l'image de fond de bienvenue
-                image = cv2.imread(image_path3)  # Charger l'image de fond
+                image_path3 = "fondVert.png"  
+                image = cv2.imread(image_path3)  
                 image = show_loser(image)
 
-                # Afficher la fenêtre mise à jour (elle reste ouverte jusqu'à ce que l'utilisateur ferme)
+                # Afficher la fenêtre de jeu de base
                 cv2.imshow("Game Base", image)
-                cv2.waitKey(0)  # Attendre que l'utilisateur ferme la fenêtre
+                cv2.waitKey(0)  
                 cv2.destroyAllWindows()
