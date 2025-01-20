@@ -6,7 +6,7 @@ Nous souhaitons créer un jeu vidéo de type "Tape Taupe".
 
 Le joueur sera face à un ordinateur et devant lui, une grille composée de 3 ArUco sera posée sur une table. Cette grille sera filmée par une webcam, capable de détecter lorsqu’un ArUco est caché. 
 
-Sur l’écran de l’ordinateur, une grille de 3 cases s’affichera. Une taupe apparaîtra aléatoirement dans l'une des cases. Cette case correspondra à l’une des positions des ArUco sur la grille physique face au joueur. Le joueur devra cacher l'ArUco concerné à l’aide d’un marteau ou de sa main pour éliminer la taupe, sur la grille réelle un marteau apparait sur la case frappée. A chaque coup son score augmentera de 10 points. Une fois tapée, la taupe restera affichée brièvement dans un état de "mort. 
+Sur l’écran de l’ordinateur, une grille de 3 cases s’affichera. Une taupe apparaîtra aléatoirement dans l'une des cases (suite à un appui de la touche Q). Cette case correspondra à l’une des positions des ArUco sur la grille physique face au joueur. Le joueur devra cacher l'ArUco concerné à l’aide d’un marteau ou de sa main pour éliminer la taupe, sur la grille réelle un marteau apparait sur la case frappée. A chaque coup son score augmentera de 10 points. Une fois tapée, la taupe restera affichée brièvement dans un état de "mort.
 
 Toutefois, le joueur devra faire attention à ne pas cacher le mauvais ArUco. S’il se trompe, il perdra une de ses 3 vies. 
 
