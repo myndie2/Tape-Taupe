@@ -276,3 +276,33 @@ class Interface:
                 cv2.imshow("Game Base", image)
                 cv2.waitKey(0)  
                 cv2.destroyAllWindows()
+
+    @staticmethod
+    def show_stat(image, score, nombreTaupe, reussite, vitesseMoy):
+        position1 = (310, 270)
+        position2 = (690, 355)
+        position3 = (460, 450)
+        position4 = (780, 527)
+
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        font_scale = 2
+        color = (0, 0, 255)  # Rouge
+        thickness = 3
+
+        while True:
+            frame = image.copy()
+            # Affichage du score
+            text1 = str(score)
+            text2 = str(nombreTaupe)
+            text3 = f"{reussite:.2f}"  # Convertir le float en string avec 2 décimales
+            text4 = f"{vitesseMoy:.2f}"  # Convertir le float en string avec 2 décimales
+            cv2.putText(frame, text1, position1, font, font_scale, color, thickness)
+            cv2.putText(frame, text2, position2, font, font_scale, color, thickness)
+            cv2.putText(frame, text3, position3, font, font_scale, color, thickness)
+            cv2.putText(frame, text4, position4, font, font_scale, color, thickness)
+            cv2.imshow("Game Base", frame)
+
+            # Mettre à jour le score
+
+            if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
+                break

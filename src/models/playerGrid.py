@@ -9,7 +9,7 @@ from camera import Camera
 class GridPlayer:
     def __init__(self):
         # Create an instance of Camera
-        self.camera = Camera(0)
+        self.camera = Camera(1)
         # Configuration of individual ArUco markers.
         id1 = input("Enter the first ArUco marker ID1: ")
         id2 = input("Enter the second ArUco marker ID2: ")

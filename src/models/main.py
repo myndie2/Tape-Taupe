@@ -59,7 +59,7 @@ def main():
     camera = Camera()
 
     # Nombre de manches
-    num_manches = 2
+    num_manches = 5
     current_manche = 0
 
     # Boucle principale du jeu
@@ -126,6 +126,16 @@ def main():
         image_path = "fondVert.png"
         image = cv2.imread(image_path)
         image = Interface.show_loser(image)
+
+    image_path = "stat.png"
+    image = cv2.imread(image_path)
+    # Calcul des statistiques
+    reussite = player.calculateStatPercentageSuccessPlayer()
+    vitesseMoy = player.calculateStatAveragePlayerSpeed()
+
+    # Affichage des statistiques
+    image = Interface.show_stat(image, player.score, mole_grid.nb_mole, reussite, vitesseMoy)
+    
 
     # Affichage du finish 
     image_path = "fondVert.png"
