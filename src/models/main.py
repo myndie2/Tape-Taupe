@@ -98,14 +98,14 @@ def main():
             if player.tapMole(camera, grid_player, mole_grid.position_mole):
                 # Bonne taupe tapée 
                 image = Interface.show_hammer(image, mole_grid.position_mole)
+                image = Interface.show_mole_dead(image, mole_grid.position_mole)
                 timer.updateTimes()
                 cv2.imshow("Game Base", image)
                 cv2.waitKey(1000)
                 image = remove_mole(image, mole_grid.position_mole, player)
             else:
                 # Mauvaise taupe tapée
-                image = Interface.show_mole_dead(image, mole_grid.position_mole)
-                image = Interface.show_hammer(image, mole_grid.position_mole)
+                image = Interface.show_hammer(image, position)
                 cv2.imshow("Game Base", image)
                 cv2.waitKey(1000)
                 image = remove_dead_mole(image, mole_grid.position_mole, player)
