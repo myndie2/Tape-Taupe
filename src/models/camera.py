@@ -2,9 +2,9 @@ import cv2
 
 #Classe permettant de gérer l'aspect techniqie de la caméra et de détecter les marqueurs ArUco.
 class Camera:
-    def __init__(self, cam_id=1):
+    def __init__(self, cam_id=0):
         # Configurer la caméra et le flux vidéo au démarrage du jeu.
-        self.camera = cv2.VideoCapture(1,cv2.CAP_DSHOW)
+        self.camera = cv2.VideoCapture(0,cv2.CAP_DSHOW)
         if not self.camera.isOpened():
             print("Impossible d'ouvrir la webcam.")
             exit()

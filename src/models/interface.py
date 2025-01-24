@@ -31,6 +31,7 @@ class Interface:
             else:
                 image[y:y+h, x:x+w] = overlay_image[:, :, :3]
         return image
+    
 
     @staticmethod
     def show_mole(image, index):# afficher image de la taupe
@@ -242,41 +243,7 @@ class Interface:
                 break
 
 
-    if __name__ == "__main__":
-        image_path = "fondVert.png"  
-        image = cv2.imread(image_path)  
-
-        if image is None:
-            print("Erreur : Impossible de charger l'image de fond.")
-        else:
-            # Afficher l'écran de bienvenue
-            image = welcome(image)
-
-            # Charger l'image de jeu de base
-            image_path2 = "imageSolo.png"  
-            image = show_grid(image_path2)
-
-            if image is None:
-                print("Erreur : Impossible de charger l'image de fond.")
-            else:
-                # Mettre à jour les vies et la taupe
-                lives_count = 3  
-                image = show_life(image, 3)
-                image = show_mole(image, 1)
-                image = show_mole_dead(image, 2)
-                image = show_hammer(image, 2)
-
-                image = show_score(100, image)
-
-                image_path3 = "fondVert.png"  
-                image = cv2.imread(image_path3)  
-                image = show_loser(image)
-
-                # Afficher la fenêtre de jeu de base
-                cv2.imshow("Game Base", image)
-                cv2.waitKey(0)  
-                cv2.destroyAllWindows()
-
+    
     @staticmethod
     def show_stat(image, score, nombreTaupe, reussite, vitesseMoy):
         position1 = (310, 270)
@@ -306,3 +273,41 @@ class Interface:
 
             if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
                 break
+
+
+
+
+if __name__ == "__main__":
+    image_path = "fondVert.png"  
+    image = cv2.imread(image_path)  
+
+    if image is None:
+        print("Erreur : Impossible de charger l'image de fond.")
+    else:
+        # Afficher l'écran de bienvenue
+        image = welcome(image)
+
+        # Charger l'image de jeu de base
+        image_path2 = "multiJoueur.png"  
+        image = show_grid(image_path2)
+
+        if image is None:
+            print("Erreur : Impossible de charger l'image de fond.")
+        else:
+            # Mettre à jour les vies et la taupe
+            lives_count = 3  
+            image = show_life(image, 3)
+            image = show_mole(image, 1)
+            image = show_mole_dead(image, 2)
+            image = show_hammer(image, 2)
+
+            image = show_score(100, image)
+
+            image_path3 = "fondVert.png"  
+            image = cv2.imread(image_path3)  
+            image = show_loser(image)
+
+            # Afficher la fenêtre de jeu de base
+            cv2.imshow("Game Base", image)
+            cv2.waitKey(0)  
+            cv2.destroyAllWindows()

@@ -5,7 +5,7 @@ from playerGrid import GridPlayer
 # La classe MoleGrid permet de gérer les actions sur la grille de Taupe qui apparait donc sur l'écran de l'ordinateur.
 class MoleGrid:
     position_mole: int#index de la taupe dans la grille
-    nb_mole: int #compteur nb de taupes
+    nb_mole: int = 0 #compteur nb de taupes
     nb_mole_dead: int #compteur nb de taupes mortes
     # initialisation d'une grille de terriers vides
     def __init__(self):

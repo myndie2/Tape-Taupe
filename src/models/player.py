@@ -12,6 +12,7 @@ class Player:
     name: str
     score: int
     life: int #3 vies initialement
+    nb_taupe_tapee : int = 0
 
     def __init__(self, score: int, life: int):
         self.name = input("Entrez votre nom: ")
@@ -69,6 +70,7 @@ class Player:
     # rajout nombre de taupes
     def incrementMoles(self):
         self.stats["total_moles_tapees"] += 1
+        self.nb_taupe_tapee += 1
         return self.stats["total_moles_tapees"]
 
     #Statistiques du joueur à la fin du jeu (vitesse moyenne)
@@ -78,7 +80,20 @@ class Player:
         return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
 
     # Statistiques du joueur à la fin du jeu (pourcentage de réussite)
-    def calculateStatPercentageSuccessPlayer(self) -> float:
+    def calculateStatPercentageSuccessPlayer(self, nb_mole: int) -> float:
         if self.stats["total_moles_tapees"] == 0:#aucune taupe tapée
             return 0.0
-        return (self.stats["total_moles_tapees"] / MoleGrid.nb_mole) * 100
+        return (self.stats["total_moles_tapees"] / nb_mole) * 100
+
+    
+    def get_total_moles_tapees(self) -> int:
+        return self.stats["total_moles_tapees"]
+    
+    def level(_level: int) -> int :
+        if _level == 1:
+            time_sleep = 3
+        elif _level == 2:
+            time_sleep = 2
+        else : 
+            time_sleep = 1
+        return time_sleep

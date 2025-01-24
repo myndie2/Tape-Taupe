@@ -70,6 +70,7 @@ def main():
 
         # Une taupe apparaît aléatoirement
         mole_position = mole_grid.randomAppear()
+        mole_grid.nb_mole += 1
         image = Interface.show_mole(image, mole_position)
 
         # Afficher la taupe et vérifier si un ArUco est caché
@@ -112,11 +113,9 @@ def main():
         else:
             # Aucun ArUco détecté dans le temps imparti
             print("Aucun ArUco détecté pendant les 4 secondes.")
-            image = Interface.show_mole_dead(image, mole_grid.position_mole)
-            image = Interface.show_hammer(image, mole_grid.position_mole)
             cv2.imshow("Game Base", image)
             cv2.waitKey(1000)
-            image = remove_dead_mole(image, mole_grid.position_mole, player)
+            image = remove_mole(image, mole_grid.position_mole, player)
 
         # Incrémentation du nombre de manches
         current_manche += 1
@@ -130,11 +129,11 @@ def main():
     image_path = "stat.png"
     image = cv2.imread(image_path)
     # Calcul des statistiques
-    reussite = player.calculateStatPercentageSuccessPlayer()
+    reussite = player.calculateStatPercentageSuccessPlayer(mole_grid.nb_mole)
     vitesseMoy = player.calculateStatAveragePlayerSpeed()
 
     # Affichage des statistiques
-    image = Interface.show_stat(image, player.score, mole_grid.nb_mole, reussite, vitesseMoy)
+    image = Interface.show_stat(image, player.score, player.nb_taupe_tapee, reussite, vitesseMoy)
     
 
     # Affichage du finish 
