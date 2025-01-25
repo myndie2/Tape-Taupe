@@ -3,6 +3,7 @@ from camera import Camera
 from timer import Timer
 from playerGrid import GridPlayer
 from moleGrid import MoleGrid
+import time
 
 # La classe Player permet de gérer les actions d'un joueur:
 # Ajouter des points, réduire le nombre de vies, gérer l'action du joueur lorsqu'il cache un ArUco
@@ -18,6 +19,7 @@ class Player:
         self.name = input("Entrez votre nom: ")
         self.score = 0
         self.life = life
+        self.reactions_times = [] # stocke les temps de réaction
         self.stats = {  # dictionnaire
             "reaction_times": [],
             "errors": 0,  # je sais pas si c'est utile
@@ -74,10 +76,10 @@ class Player:
         return self.stats["total_moles_tapees"]
 
     #Statistiques du joueur à la fin du jeu (vitesse moyenne)
-    def calculateStatAveragePlayerSpeed(self) -> float:
-        if not self.stats["reaction_times"]:
-            return 0.0#pas de temps enregistrer
-        return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
+    #def calculateStatAveragePlayerSpeed(self) -> float:
+    #   if not self.stats["reaction_times"]:
+    #        return 0.0#pas de temps enregistrer
+    #    return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
 
     # Statistiques du joueur à la fin du jeu (pourcentage de réussite)
     def calculateStatPercentageSuccessPlayer(self, nb_mole: int) -> float:
@@ -97,3 +99,14 @@ class Player:
         else : 
             time_sleep = 1
         return time_sleep
+
+    # Enregistre le temps de réaction
+    def record_reaction_time(self, start_time):
+        reaction_time = time.time() - start_time
+        self.reactions_times.append(reaction_time)
+
+        return reaction_time
+    
+    # Calcule la vitesse moyenne de réaction du joueur 
+    def calculateStatAveragePlayerSpeed(self):
+        return sum(self.reactions_times) / len(self.reactions_times)

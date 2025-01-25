@@ -100,7 +100,7 @@ def main():
         while time.time() - start_time < 10 and not aruco_detected:
             cv2.imshow("Game Base", image)
             if cv2.waitKey(1) & 0xFF == ord('q'): 
-                break
+               break
 
             ret, frame = camera.captureImg()
             if not ret:

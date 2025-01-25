@@ -97,6 +97,8 @@ def main():
         # Vérification si la bonne taupe a été tapée
         if aruco_detected:
             if player.tapMole(camera, grid_player, mole_grid.position_mole):
+                # Enregistre le temps de réaction 
+                reaction_time = player.record_reaction_time(start_time)
                 # Bonne taupe tapée 
                 image = Interface.show_hammer(image, mole_grid.position_mole)
                 image = Interface.show_mole_dead(image, mole_grid.position_mole)
