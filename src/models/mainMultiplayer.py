@@ -14,8 +14,8 @@ def remove_mole(image, mole_position, player1, player2):
     # Afficher les vies et le score
     image = InterfaceMultiplayer.show_life(image, player1.life)
     image = InterfaceMultiplayer.show_life2(image, player2.life)
-    image = InterfaceMultiplayer.show_score(player1.score, image)
-    image = InterfaceMultiplayer.show_score2(player2.score, image)
+    image = InterfaceMultiplayer.show_score(player1.score, player1.name, image)
+    image = InterfaceMultiplayer.show_score2(player2.score, player2.name, image)
     return image
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe morte 
@@ -25,8 +25,8 @@ def remove_dead_mole(image, mole_position, player1, player2):
     # Afficher les vies et le score
     image = InterfaceMultiplayer.show_life(image, player1.life)
     image = InterfaceMultiplayer.show_life2(image, player2.life)
-    image = InterfaceMultiplayer.show_score(player1.score, image)
-    image = InterfaceMultiplayer.show_score2(player2.score, image)
+    image = InterfaceMultiplayer.show_score(player1.score, player1.name, image)
+    image = InterfaceMultiplayer.show_score2(player2.score,player2.name, image)
     return image
 
 def main():
@@ -58,8 +58,8 @@ def main():
     image = InterfaceMultiplayer.show_life2(image, player2.life)
 
     # Affichage des scores initiaux
-    InterfaceMultiplayer.show_score(player1.score, image)
-    InterfaceMultiplayer.show_score2(player2.score, image)
+    InterfaceMultiplayer.show_score(player1.score, player1.name, image)
+    InterfaceMultiplayer.show_score2(player2.score, player2.name, image)
 
     # Initialisation des taupes et du timer
     mole_grid1 = MoleGrid()

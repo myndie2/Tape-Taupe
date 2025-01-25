@@ -366,8 +366,9 @@ class InterfaceMultiplayer:
 
     # Afichage du score 
     @staticmethod
-    def show_score(score, image):
+    def show_score(score, name, image):
         position=(278, 628)
+        position2=(220, 250)
 
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 2
@@ -376,14 +377,17 @@ class InterfaceMultiplayer:
 
 
         text = str(score)
+        text2 = str(name)
         cv2.putText(image, text, position, font, font_scale, color, thickness)
+        cv2.putText(image, text2, position2, font, font_scale, color, thickness)
 
         return image
 
     # Afichage du score 
     @staticmethod
-    def show_score2(score, image):
+    def show_score2(score, name, image):
         position=(850, 628)
+        position2 = (800, 250)
 
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 2
@@ -392,7 +396,9 @@ class InterfaceMultiplayer:
 
 
         text = str(score)
+        text2 = str(name)
         cv2.putText(image, text, position, font, font_scale, color, thickness)
+        cv2.putText(image, text2, position2, font, font_scale, color, thickness)
 
         return image
     # Afichage du score 
@@ -456,8 +462,7 @@ class InterfaceMultiplayer:
             cv2.putText(frame, text5, position5, font, font_scale, color, thickness)
             cv2.putText(frame, text6, position6, font, font_scale, color, thickness)
             cv2.putText(frame, text7, position7, font, font_scale, color, thickness) 
-            cv2.putText(frame, text8, position8, font, font_scale, color, thickness)
-            color = (42, 42, 165)  
+            cv2.putText(frame, text8, position8, font, font_scale, color, thickness) 
             cv2.putText(frame, text9, position9, font, font_scale, color, thickness) 
             cv2.putText(frame, text10, position10, font, font_scale, color, thickness)          
             cv2.imshow("Game Base", frame)
