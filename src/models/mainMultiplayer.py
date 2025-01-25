@@ -8,21 +8,25 @@ from timer import Timer
 import time
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
-def remove_mole(image, mole_position, player):
+def remove_mole(image, mole_position, player1, player2):
     image_path = "imageMultiplayer.png"
     image = InterfaceMultiplayer.show_grid(image_path)
     # Afficher les vies et le score
-    image = InterfaceMultiplayer.show_life(image, player.life)
-    InterfaceMultiplayer.show_score(player.score, image)
+    image = InterfaceMultiplayer.show_life(image, player1.life)
+    image = InterfaceMultiplayer.show_life2(image, player2.life)
+    image = InterfaceMultiplayer.show_score(player1.score, image)
+    image = InterfaceMultiplayer.show_score2(player2.score, image)
     return image
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe morte 
-def remove_dead_mole(image, mole_position, player):
+def remove_dead_mole(image, mole_position, player1, player2):
     image_path = "imageMultiplayer.png"
     image = InterfaceMultiplayer.show_grid(image_path)
     # Afficher les vies et le score
-    image = InterfaceMultiplayer.show_life(image, player.life)
-    InterfaceMultiplayer.show_score(player.score, image)
+    image = InterfaceMultiplayer.show_life(image, player1.life)
+    image = InterfaceMultiplayer.show_life2(image, player2.life)
+    image = InterfaceMultiplayer.show_score(player1.score, image)
+    image = InterfaceMultiplayer.show_score2(player2.score, image)
     return image
 
 def main():
@@ -118,12 +122,12 @@ def main():
                         timer.updateTimes()
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
-                        image = remove_mole(image, mole_grid1.position_mole, player1)
+                        image = remove_mole(image, mole_grid1.position_mole, player1, player2)
                     else:
                         image = InterfaceMultiplayer.show_hammer(image, position1)
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
-                        image = remove_dead_mole(image, mole_grid1.position_mole, player1)
+                        image = remove_dead_mole(image, mole_grid1.position_mole, player1,player2)
 
 
             # Vérifier si player2 tape
@@ -133,25 +137,25 @@ def main():
                     winner_detected = True
                     first_player_to_tap = 2
                     if player2.tapMole(camera, grid_player2, mole_grid2.position_mole):
-                        image = InterfaceMultiplayer.show_hammer(image, mole_grid2.position_mole)
-                        image = InterfaceMultiplayer.show_mole_dead(image, mole_grid2.position_mole)
+                        image = InterfaceMultiplayer.show_hammer2(image, mole_grid2.position_mole)
+                        image = InterfaceMultiplayer.show_mole_dead2(image, mole_grid2.position_mole)
                         timer.updateTimes()
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
-                        image = remove_mole(image, mole_grid2.position_mole, player2)
+                        image = remove_mole(image, mole_grid2.position_mole, player1, player2)
                     else:
-                        image = InterfaceMultiplayer.show_hammer(image, position2)
+                        image = InterfaceMultiplayer.show_hammer2(image, position2)
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
-                        image = remove_dead_mole(image, mole_grid2.position_mole, player2)
+                        image = remove_dead_mole(image, mole_grid2.position_mole, player1, player2)
 
         # Nettoyage après le tour
         if not winner_detected:
             print("Aucun ArUco détecté pendant les 10 secondes.")
             cv2.imshow("Game Base", image)
             cv2.waitKey(1000)
-            image = remove_mole(image, mole_grid1.position_mole, player1)
-            image = remove_mole(image, mole_grid2.position_mole, player2)
+            image = remove_mole(image, mole_grid1.position_mole, player1, player2)
+            image = remove_mole(image, mole_grid2.position_mole, player1, player2)
 
 
         # Incrémentation du nombre de manches

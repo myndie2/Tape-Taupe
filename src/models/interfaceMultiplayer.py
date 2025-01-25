@@ -55,6 +55,7 @@ class InterfaceMultiplayer:
                 image[y:y+h, x:x+w] = overlay_image[:, :, :3]
         return image
     
+
     @staticmethod
     def show_mole(image, index):# afficher image de la taupe
         mole_image = cv2.imread("taupe.png", cv2.IMREAD_UNCHANGED)
@@ -80,6 +81,8 @@ class InterfaceMultiplayer:
         else:
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
+    
+
     
     @staticmethod
     def show_mole2(image, index):# afficher image de la taupe
@@ -209,42 +212,65 @@ class InterfaceMultiplayer:
     def show_hammer2(image, index):
         hammer_image = cv2.imread("hammer.png", cv2.IMREAD_UNCHANGED)
         hammer_image = cv2.resize(hammer_image, (260, 200))
-        if hammer_image.shape[2] == 3:
+        
+        if hammer_image.shape[2] == 3:  # Ajouter un canal alpha si absent
             hammer_image = cv2.cvtColor(hammer_image, cv2.COLOR_BGR2BGRA)
+        
+        # Supprimer les zones blanches de l'image
         lower_white = np.array([200, 200, 200, 0])
         upper_white = np.array([255, 255, 255, 255])
         mask = cv2.inRange(hammer_image, lower_white, upper_white)
         hammer_image[:, :, 3] = cv2.bitwise_not(mask)
+        
         # Positions fixes pour les marteaux
         positions = [
-            (635, 300), # Position pour l'indice 1
-            (818, 300), # Position pour l'indice 2
-            (998, 300), # Position pour l'indice 3
+            (635, 300), # Position pour l'indice 0
+            (818, 300), # Position pour l'indice 1
+            (998, 300), # Position pour l'indice 2
         ]
+        
         if index not in [0, 1, 2]:
             print("Erreur : L'indice doit être 0, 1 ou 2.")
             return image
+        
         x, y = positions[index]
-        # Effectuer l'animation de rotation
+        
+        # Animation de rotation
         for angle in range(-20, 20, 5): 
             frame = image.copy()
             h, w = hammer_image.shape[:2]
             center = (w // 2, h // 2)
+            
+            # Rotation de l'image
             rotation_matrix = cv2.getRotationMatrix2D(center, angle, scale=1.0)
             rotated_hammer = cv2.warpAffine(
                 hammer_image, rotation_matrix, (w, h), flags=cv2.INTER_LINEAR,
                 borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)
             )
-            alpha_channel = rotated_hammer[:, :, 3]
-            # Superposer l'image du marteau avec transparence
+            
+            # Gestion des dimensions pour éviter les erreurs
+            h, w = rotated_hammer.shape[:2]
+            frame_h, frame_w = frame.shape[:2]
+            
+            if y + h > frame_h or x + w > frame_w:  # Si marteau dépasse les limites
+                h = min(h, frame_h - y)
+                w = min(w, frame_w - x)
+                rotated_hammer = rotated_hammer[:h, :w]  # Couper l'image du marteau
+            
+            alpha_channel = rotated_hammer[:, :, 3]  # Canal alpha pour transparence
+            
+            # Superposer avec transparence
             for c in range(3): 
                 frame[y:y+h, x:x+w, c] = (
-                    rotated_hammer[:, :, c] * (alpha_channel / 255.0) +
+                    rotated_hammer[:h, :w, c] * (alpha_channel / 255.0) +
                     frame[y:y+h, x:x+w, c] * (1 - (alpha_channel / 255.0))
                 )
+            
+            # Affichage temporaire pour animation
             cv2.imshow("Game Base", frame)
-            if cv2.waitKey(50) & 0xFF == ord('q'): # Quitter si 'q' est pressé
+            if cv2.waitKey(50) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
                 break
+        
         return image
 
     @staticmethod
