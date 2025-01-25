@@ -419,14 +419,20 @@ class InterfaceMultiplayer:
 
 
     @staticmethod
-    def show_stat(image, score, nombreTaupe, reussite, vitesseMoy):
-        position1 = (310, 270)
-        position2 = (690, 355)
-        position3 = (460, 450)
-        position4 = (780, 527)
+    def show_stat(image, name, score, nombreTaupe, reussite, vitesseMoy, name2, score2, nombreTaupe2, reussite2, vitesseMoy2):
+        position1 = (168, 355)
+        position2 = (398, 410)
+        position3 = (278, 460)
+        position4 = (470, 520)
+        position5 = (740, 355)
+        position6 = (970, 410)
+        position7 = (850, 460)
+        position8 = (1020, 510)
+        position9 = (278, 250)
+        position10 = (850, 250)
 
         font = cv2.FONT_HERSHEY_SIMPLEX
-        font_scale = 2
+        font_scale = 1
         color = (0, 0, 255)  # Rouge
         thickness = 3
 
@@ -437,15 +443,27 @@ class InterfaceMultiplayer:
             text2 = str(nombreTaupe)
             text3 = f"{reussite:.2f}"  # Convertir le float en string avec 2 décimales
             text4 = f"{vitesseMoy:.2f}"  # Convertir le float en string avec 2 décimales
+            text5 = str(score2)
+            text6 = str(nombreTaupe2)
+            text7 = f"{reussite2:.2f}"  # Convertir le float en string avec 2 décimales
+            text8 = f"{vitesseMoy2:.2f}"  # Convertir le float en string avec 2 décimales
+            text9 = str(name)
+            text10 = str(name2)
             cv2.putText(frame, text1, position1, font, font_scale, color, thickness)
             cv2.putText(frame, text2, position2, font, font_scale, color, thickness)
             cv2.putText(frame, text3, position3, font, font_scale, color, thickness)
             cv2.putText(frame, text4, position4, font, font_scale, color, thickness)
+            cv2.putText(frame, text5, position5, font, font_scale, color, thickness)
+            cv2.putText(frame, text6, position6, font, font_scale, color, thickness)
+            cv2.putText(frame, text7, position7, font, font_scale, color, thickness) 
+            cv2.putText(frame, text8, position8, font, font_scale, color, thickness)
+            color = (42, 42, 165)  
+            cv2.putText(frame, text9, position9, font, font_scale, color, thickness) 
+            cv2.putText(frame, text10, position10, font, font_scale, color, thickness)          
             cv2.imshow("Game Base", frame)
 
             # Mettre à jour le score
 
             if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
                 break
-
 

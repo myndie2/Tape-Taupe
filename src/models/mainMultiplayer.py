@@ -92,12 +92,13 @@ def main():
         winner_detected = False
         first_player_to_tap = None
 
-        # Afficher la taupe et vérifier si un ArUco est caché
-        start_time = time.time()
+        # Démarrage des timers pour chaque joueur
+        start_time_player1 = time.time()
+        start_time_player2 = time.time()
         aruco_detected = False
 
 
-        while time.time() - start_time < 10 and not aruco_detected:
+        while time.time() - start_time_player1 < 4 and time.time()-start_time_player2 < 4 and not aruco_detected:
             cv2.imshow("Game Base", image)
             if cv2.waitKey(1) & 0xFF == ord('q'): 
                break
@@ -117,6 +118,7 @@ def main():
                     winner_detected = True
                     first_player_to_tap = 1
                     if player1.tapMole(camera, grid_player1, mole_grid1.position_mole):
+                        reaction_time1 = player1.record_reaction_time(start_time_player1)
                         image = InterfaceMultiplayer.show_hammer(image, mole_grid1.position_mole)
                         image = InterfaceMultiplayer.show_mole_dead(image, mole_grid1.position_mole)
                         timer.updateTimes()
@@ -137,6 +139,7 @@ def main():
                     winner_detected = True
                     first_player_to_tap = 2
                     if player2.tapMole(camera, grid_player2, mole_grid2.position_mole):
+                        reaction_time2 = player2.record_reaction_time(start_time_player2)
                         image = InterfaceMultiplayer.show_hammer2(image, mole_grid2.position_mole)
                         image = InterfaceMultiplayer.show_mole_dead2(image, mole_grid2.position_mole)
                         timer.updateTimes()
@@ -168,6 +171,18 @@ def main():
         image = cv2.imread(image_path)
         image = InterfaceMultiplayer.show_loser(image)
 
+    image_path = "statMultiplayer.png"
+    image = cv2.imread(image_path)
+
+    # Calcul des statistiques pour chaque joueur
+    reussite1 = player1.calculateStatPercentageSuccessPlayer(mole_grid1.nb_mole)
+    reussite2 = player2.calculateStatPercentageSuccessPlayer(mole_grid2.nb_mole)
+    vitesseMoy1 = player1.calculateStatAveragePlayerSpeed()
+    vitesseMoy2 = player2.calculateStatAveragePlayerSpeed()
+
+    # Affichage des statistiques
+    image = InterfaceMultiplayer.show_stat(image, player1.name, player1.score, player1.nb_taupe_tapee, reussite1, vitesseMoy1, player2.name, player2.score, player2.nb_taupe_tapee, reussite2, vitesseMoy2)
+    
     # Affichage du finish 
     image_path = "fondVert.png"
     image = cv2.imread(image_path)

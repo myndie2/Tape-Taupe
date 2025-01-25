@@ -104,9 +104,10 @@ class Player:
     def record_reaction_time(self, start_time):
         reaction_time = time.time() - start_time
         self.reactions_times.append(reaction_time)
-
         return reaction_time
     
     # Calcule la vitesse moyenne de réaction du joueur 
     def calculateStatAveragePlayerSpeed(self):
+        if not self.reactions_times:
+            return 0
         return sum(self.reactions_times) / len(self.reactions_times)
