@@ -221,27 +221,41 @@ class Interface:
         return image
 
     # Afichage du score 
+    #@staticmethod
+    #def show_score(score, image):
+        #position=(560, 583)
+
+        #font = cv2.FONT_HERSHEY_SIMPLEX
+        #font_scale = 2
+        #color = (0, 0, 255)  # Rouge
+        #thickness = 3
+
+        #while True:
+            #frame = image.copy()
+            # Affichage du score
+            #text = str(score)
+            #cv2.putText(frame, text, position, font, font_scale, color, thickness)
+            #cv2.imshow("Game Base", frame)
+
+            # Mettre à jour le score
+
+            #if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
+            #    break
+
+    # Affichage du score
     @staticmethod
     def show_score(score, image):
-        position=(560, 583)
-
+        position = (560, 583)
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 2
         color = (0, 0, 255)  # Rouge
         thickness = 3
 
-        while True:
-            frame = image.copy()
-            # Affichage du score
-            text = str(score)
-            cv2.putText(frame, text, position, font, font_scale, color, thickness)
-            cv2.imshow("Game Base", frame)
+        # Ajout du score sur l'image
+        text = str(score)
+        cv2.putText(image, text, position, font, font_scale, color, thickness)
 
-            # Mettre à jour le score
-
-            if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
-                break
-
+        return image
 
     
     @staticmethod
