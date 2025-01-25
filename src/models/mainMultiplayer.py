@@ -66,6 +66,7 @@ def main():
     mole_grid2 = MoleGrid()
     timer = Timer()
     camera = Camera()
+    time_sleep = max(player1.time_sleep,player2.time_sleep)
 
     # Boucle de jeu principale
     num_manches = 5
@@ -98,7 +99,7 @@ def main():
         aruco_detected = False
 
 
-        while time.time() - start_time_player1 < 4 and time.time()-start_time_player2 < 4 and not aruco_detected:
+        while time.time() - start_time_player1 < time_sleep and time.time()-start_time_player2 < time_sleep and not aruco_detected:
             cv2.imshow("Game Base", image)
             if cv2.waitKey(1) & 0xFF == ord('q'): 
                break

@@ -58,6 +58,8 @@ def main():
 
     camera = Camera()
 
+    time_sleep = player.time_sleep
+
     # Nombre de manches
     num_manches = 5
     current_manche = 0
@@ -76,7 +78,7 @@ def main():
         # Afficher la taupe et vérifier si un ArUco est caché
         start_time = time.time()
         aruco_detected = False
-        while time.time() - start_time < 10 and not aruco_detected:
+        while time.time() - start_time < time_sleep and not aruco_detected:
             cv2.imshow("Game Base", image)
             if cv2.waitKey(1) & 0xFF == ord('q'): 
                 break
