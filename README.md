@@ -59,15 +59,15 @@ Pour **lancer le jeu**, entrez la commande suivante dans votre terminal : `pytho
 - Classe `Camera` : La classe permet de gérer l'aspect technique de la caméra et de détecter les marqueurs ArUco.<br>
 
 ### Liste des Fonctionnalité Et Specifications
-![alt text](pictureReadme\ListeSpécificationEtFonctionnalités.png)
+![alt text](pictureReadme/ListeSpécificationEtFonctionnalités.png)
 
 ### Diagramme UML
-![alt text](pictureReadme\uml.jpg)
+![alt text](pictureReadme/uml.jpg)
 
 ### Planning et Répartition du travail
 Pour nous organiser nous avons mis en place un Gantt:
-![alt text](pictureReadme\Gantt1.jpg)
-![alt text](pictureReadme\Gantt3.jpg)
+![alt text](pictureReadme/Gantt1.jpg)
+![alt text](pictureReadme/Gantt3.jpg)
 
 ### Bibliotheque utilisé
 
@@ -79,7 +79,7 @@ Pour nous organiser nous avons mis en place un Gantt:
 (cf: environnementfinal(1))
 
 ## Auteures
-![alt text](pictureReadme\camille.png) FARAMOND Camille <br>
-![alt text](pictureReadme\myndie.png) FERRANDEZ Myndie <br>
-![alt text](pictureReadme\lyna.png) SLIFI Lyna <br>
+![alt text](pictureReadme/camille.png) FARAMOND Camille <br>
+![alt text](pictureReadme/myndie.png) FERRANDEZ Myndie <br>
+![alt text](pictureReadme/lyna.png) SLIFI Lyna <br>
 
