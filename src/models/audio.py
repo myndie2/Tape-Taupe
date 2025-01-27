@@ -1,7 +1,7 @@
 import pyaudio
 import wave
 import numpy as np
-
+# La classe Audio permet de générer du son en fond et un bruitagen dès que le marteau frappe
 class Audio:
 
     # Paramètres
@@ -36,15 +36,17 @@ class Audio:
         p.terminate()
 
     @staticmethod
-    # Fonction principale où le son est automatiquement joué qu'on appellera dans le main
+    # Fonction principale où le son est automatiquement joué que l'on appellera dans le main
     def audiomole():
         Audio.play_wav_file(Audio.wav_filename, Audio.volume, Audio.device_index)
 
     @staticmethod
+     # Fonction qui met la musique de fond fond du jeu
     def play_background_music():
         while True:
              Audio.play_wav_file(Audio.background_music_filename, Audio.volume, Audio.device_index)
     
     @staticmethod
+    # Fonction qui enlève la musique de fond du jeu
     def stop_background_music():
         Audio.play_music = False

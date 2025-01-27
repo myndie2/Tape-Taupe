@@ -9,6 +9,7 @@ class InterfaceMultiplayer:
         image = cv2.imread(image_path)
         return image
     
+    # Fonction poura afficher les vies du premier joueur
     @staticmethod
     def show_life(image, lives_count):#Affichage des vies
         overlay_image = cv2.imread("picture/vie.png", cv2.IMREAD_UNCHANGED)
@@ -32,6 +33,7 @@ class InterfaceMultiplayer:
                 image[y:y+h, x:x+w] = overlay_image[:, :, :3]
         return image
     
+     # Fonction pour afficher les vies du second joueur
     @staticmethod
     def show_life2(image, lives_count):#Affichage des vies
         overlay_image = cv2.imread("picture/vie.png", cv2.IMREAD_UNCHANGED)
@@ -55,7 +57,7 @@ class InterfaceMultiplayer:
                 image[y:y+h, x:x+w] = overlay_image[:, :, :3]
         return image
     
-
+    # fonction pour afficher les taupes du joueur 1
     @staticmethod
     def show_mole(image, index):# afficher image de la taupe
         mole_image = cv2.imread("picture/taupe.png", cv2.IMREAD_UNCHANGED)
@@ -83,7 +85,7 @@ class InterfaceMultiplayer:
         return image
     
 
-    
+    # fonction pour afficher les taupes du joueur 2
     @staticmethod
     def show_mole2(image, index):# afficher image de la taupe
         mole_image = cv2.imread("picture/taupe.png", cv2.IMREAD_UNCHANGED)
@@ -110,7 +112,7 @@ class InterfaceMultiplayer:
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
     
-    # Afficher l'image de la taupe morte
+    # Afficher l'image de la taupe morte pour le joueur 1
     @staticmethod
     def show_mole_dead(image, index):
         mole_image = cv2.imread("picture/taupeMorte.png", cv2.IMREAD_UNCHANGED)
@@ -137,7 +139,7 @@ class InterfaceMultiplayer:
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
     
-        # Afficher l'image de la taupe morte
+        # Afficher l'image de la taupe morte pour le joueur 2
     @staticmethod
     def show_mole_dead2(image, index):
         mole_image = cv2.imread("picture/taupeMorte.png", cv2.IMREAD_UNCHANGED)
@@ -164,7 +166,7 @@ class InterfaceMultiplayer:
             image[y:y+h, x:x+w] = mole_image[:, :, :3]
         return image
 
-    # Afficher l'image du marteau
+    # Afficher l'image du marteau pour le joueur 1
     @staticmethod
     def show_hammer(image, index):
         hammer_image = cv2.imread("picture/hammer.png", cv2.IMREAD_UNCHANGED)
@@ -207,7 +209,7 @@ class InterfaceMultiplayer:
                 break
         return image
 
-    # Afficher l'image du marteau
+   # Afficher l'image du marteau pour le joueur 2
     @staticmethod
     def show_hammer2(image, index):
         hammer_image = cv2.imread("picture/hammer.png", cv2.IMREAD_UNCHANGED)
@@ -272,9 +274,9 @@ class InterfaceMultiplayer:
                 break
         
         return image
-
-    @staticmethod
+    
     # Afficher welcome 
+    @staticmethod
     def welcome(image, text="WELCOME"):
         height, width = image.shape[:2]
         font = cv2.FONT_HERSHEY_TRIPLEX
@@ -364,7 +366,7 @@ class InterfaceMultiplayer:
             frame_count += 1
         return image
 
-    # Afichage du score 
+    # Afichage du score pour le joueur 1
     @staticmethod
     def show_score(score, name, image):
         position=(278, 628)
@@ -383,7 +385,7 @@ class InterfaceMultiplayer:
 
         return image
 
-    # Afichage du score 
+    # Afichage du score du joueur 2
     @staticmethod
     def show_score2(score, name, image):
         position=(850, 628)
@@ -401,29 +403,8 @@ class InterfaceMultiplayer:
         cv2.putText(image, text2, position2, font, font_scale, color, thickness)
 
         return image
-    # Afichage du score 
-    #@staticmethod
-    #def show_score2(score, image):
-        #position=(850, 628)
-
-        #font = cv2.FONT_HERSHEY_SIMPLEX
-        #font_scale = 2
-        #color = (0, 0, 255)  # Rouge
-        #thickness = 3
-
-        #while True:
-            #frame = image.copy()
-            # Affichage du score
-            #text = str(score)
-            #cv2.putText(frame, text, position, font, font_scale, color, thickness)
-            #cv2.imshow("Game Base", frame)
-
-            # Mettre à jour le score
-
-            #if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
-            #    break
-
-
+    
+    # Affichage des stats pour les deux joueurs
     @staticmethod
     def show_stat(image, name, score, nombreTaupe, reussite, vitesseMoy, name2, score2, nombreTaupe2, reussite2, vitesseMoy2):
         position1 = (168, 355)

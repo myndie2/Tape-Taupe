@@ -77,19 +77,12 @@ class Player:
         self.nb_taupe_tapee += 1
         return self.stats["total_moles_tapees"]
 
-    #Statistiques du joueur à la fin du jeu (vitesse moyenne)
-    #def calculateStatAveragePlayerSpeed(self) -> float:
-    #   if not self.stats["reaction_times"]:
-    #        return 0.0#pas de temps enregistrer
-    #    return sum(self.stats["reaction_times"]) / len(self.stats["reaction_times"])
-
     # Statistiques du joueur à la fin du jeu (pourcentage de réussite)
     def calculateStatPercentageSuccessPlayer(self, nb_mole: int) -> float:
         if self.stats["total_moles_tapees"] == 0:#aucune taupe tapée
             return 0.0
         return (self.stats["total_moles_tapees"] / nb_mole) * 100
 
-    
     def get_total_moles_tapees(self) -> int:
         return self.stats["total_moles_tapees"]
     

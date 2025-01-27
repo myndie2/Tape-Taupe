@@ -37,8 +37,8 @@ class Camera:
     # When everything done, release the capture
     def release(self):
         self.camera.release()
-# Initialisation de la caméra
 
+# test de la camera, utilisé pour voir si les arUco sont bien positionnés
 def test_detect_aruco():
     camera = Camera()
 

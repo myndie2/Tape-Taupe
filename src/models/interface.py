@@ -1,14 +1,15 @@
 import cv2
 import numpy as np
 
-#Classe permettant de gérer l'interface graphique du jeu.
+#Classe permettant de gérer l'interface graphique du jeu en mode solo.
 class Interface:
     # Fonction pour afficher fond vert de base
     @staticmethod
     def show_grid(image_path):
         image = cv2.imread(image_path)
         return image
-
+    
+    # Affichage des vies
     @staticmethod
     def show_life(image, lives_count):#Affichage des vies
         overlay_image = cv2.imread("picture/vie.png", cv2.IMREAD_UNCHANGED)
@@ -32,7 +33,7 @@ class Interface:
                 image[y:y+h, x:x+w] = overlay_image[:, :, :3]
         return image
     
-
+    # Affichage de la taupe
     @staticmethod
     def show_mole(image, index):# afficher image de la taupe
         mole_image = cv2.imread("picture/taupe.png", cv2.IMREAD_UNCHANGED)
@@ -129,8 +130,8 @@ class Interface:
                 break
         return image
 
-    @staticmethod
     # Afficher welcome 
+    @staticmethod
     def welcome(image, text="WELCOME"):
         height, width = image.shape[:2]
         font = cv2.FONT_HERSHEY_TRIPLEX
@@ -220,28 +221,6 @@ class Interface:
             frame_count += 1
         return image
 
-    # Afichage du score 
-    #@staticmethod
-    #def show_score(score, image):
-        #position=(560, 583)
-
-        #font = cv2.FONT_HERSHEY_SIMPLEX
-        #font_scale = 2
-        #color = (0, 0, 255)  # Rouge
-        #thickness = 3
-
-        #while True:
-            #frame = image.copy()
-            # Affichage du score
-            #text = str(score)
-            #cv2.putText(frame, text, position, font, font_scale, color, thickness)
-            #cv2.imshow("Game Base", frame)
-
-            # Mettre à jour le score
-
-            #if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
-            #    break
-
     # Affichage du score
     @staticmethod
     def show_score(score, image):
@@ -257,7 +236,7 @@ class Interface:
 
         return image
 
-    
+    # Affichage des statistiques
     @staticmethod
     def show_stat(image, score, nombreTaupe, reussite, vitesseMoy):
         position1 = (310, 270)
@@ -288,40 +267,3 @@ class Interface:
             if cv2.waitKey(500) & 0xFF == ord('q'):  # Quitter si 'q' est pressé
                 break
 
-
-
-
-if __name__ == "__main__":
-    image_path = "fondVert.png"  
-    image = cv2.imread(image_path)  
-
-    if image is None:
-        print("Erreur : Impossible de charger l'image de fond.")
-    else:
-        # Afficher l'écran de bienvenue
-        image = welcome(image)
-
-        # Charger l'image de jeu de base
-        image_path2 = "multiJoueur.png"  
-        image = show_grid(image_path2)
-
-        if image is None:
-            print("Erreur : Impossible de charger l'image de fond.")
-        else:
-            # Mettre à jour les vies et la taupe
-            lives_count = 3  
-            image = show_life(image, 3)
-            image = show_mole(image, 1)
-            image = show_mole_dead(image, 2)
-            image = show_hammer(image, 2)
-
-            image = show_score(100, image)
-
-            image_path3 = "fondVert.png"  
-            image = cv2.imread(image_path3)  
-            image = show_loser(image)
-
-            # Afficher la fenêtre de jeu de base
-            cv2.imshow("Game Base", image)
-            cv2.waitKey(0)  
-            cv2.destroyAllWindows()
