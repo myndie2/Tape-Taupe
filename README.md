@@ -61,6 +61,9 @@ Pour **lancer le jeu**, entrez la commande suivante dans votre terminal : `pytho
 ### Liste des Fonctionnalité Et Specifications
 ![alt text](pictureReadme\ListeSpécificationEtFonctionnalités.png)
 
+### Diagramme UML
+![alt text](pictureReadme\uml.jpg)
+
 ### Planning et Répartition du travail
 Pour nous organiser nous avons mis en place un Gantt:
 ![alt text](pictureReadme\Gantt1.jpg)
