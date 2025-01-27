@@ -11,7 +11,7 @@ import threading
 from requests import post
 import json
 
-BASE_URL = "http://172.19.220.19:3000"
+BASE_URL = "http://172.19.218.83:3000"
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player):
