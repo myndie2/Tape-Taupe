@@ -2,7 +2,7 @@
 
 # Projet Image et Interaction IG3: Tape Taupe
 
-## Introduction
+## Introduction.
 Nous avons créé un jeu vidéo de type "Tape Taupe", en langage python, dans le cadre de la formation IG3 à Polytech Montpellier. Ce README fournit un guide pour comprendre les règles du jeu, suivre le développement, et exécuter le programme.
 
 ## Règles du jeu
