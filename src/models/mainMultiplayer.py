@@ -9,7 +9,7 @@ import time
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player1, player2):
-    image_path = "imageMultiplayer.png"
+    image_path = "picture/imageMultiplayer.png"
     image = InterfaceMultiplayer.show_grid(image_path)
     # Afficher les vies et le score
     image = InterfaceMultiplayer.show_life(image, player1.life)
@@ -20,7 +20,7 @@ def remove_mole(image, mole_position, player1, player2):
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe morte 
 def remove_dead_mole(image, mole_position, player1, player2):
-    image_path = "imageMultiplayer.png"
+    image_path = "picture/imageMultiplayer.png"
     image = InterfaceMultiplayer.show_grid(image_path)
     # Afficher les vies et le score
     image = InterfaceMultiplayer.show_life(image, player1.life)
@@ -30,7 +30,7 @@ def remove_dead_mole(image, mole_position, player1, player2):
     return image
 
 def main():
-    image_path = "fondVert.png"
+    image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     if image is None:
         print("Erreur : Impossible de charger l'image de fond.")
@@ -43,7 +43,7 @@ def main():
     grid_player2 = GridPlayer()
 
     # Initialisation de la grille de jeu pour deux joueurs
-    image_path2 = "imageMultiplayer.png"
+    image_path2 = "picture/imageMultiplayer.png"
     image = InterfaceMultiplayer.show_grid(image_path2)
     if image is None:
         print("Erreur : Impossible de charger l'image de fond.")
@@ -168,11 +168,11 @@ def main():
 
     # Affichage des résultats finaux
     if player1.life <= 0 or player2.life <= 0:
-        image_path = "fondVert.png"
+        image_path = "picture/fondVert.png"
         image = cv2.imread(image_path)
         image = InterfaceMultiplayer.show_loser(image)
 
-    image_path = "statMultiplayer.png"
+    image_path = "picture/statMultiplayer.png"
     image = cv2.imread(image_path)
 
     # Calcul des statistiques pour chaque joueur
@@ -185,7 +185,7 @@ def main():
     image = InterfaceMultiplayer.show_stat(image, player1.name, player1.score, player1.nb_taupe_tapee, reussite1, vitesseMoy1, player2.name, player2.score, player2.nb_taupe_tapee, reussite2, vitesseMoy2)
     
     # Affichage du finish 
-    image_path = "fondVert.png"
+    image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     image = InterfaceMultiplayer.show_finish(image)
 

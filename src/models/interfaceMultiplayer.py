@@ -11,7 +11,7 @@ class InterfaceMultiplayer:
     
     @staticmethod
     def show_life(image, lives_count):#Affichage des vies
-        overlay_image = cv2.imread("vie.png", cv2.IMREAD_UNCHANGED)
+        overlay_image = cv2.imread("picture/vie.png", cv2.IMREAD_UNCHANGED)
         overlay_image = cv2.resize(overlay_image, (50, 50))
         h, w = overlay_image.shape[:2]
         positions = [
@@ -34,7 +34,7 @@ class InterfaceMultiplayer:
     
     @staticmethod
     def show_life2(image, lives_count):#Affichage des vies
-        overlay_image = cv2.imread("vie.png", cv2.IMREAD_UNCHANGED)
+        overlay_image = cv2.imread("picture/vie.png", cv2.IMREAD_UNCHANGED)
         overlay_image = cv2.resize(overlay_image, (50, 50))
         h, w = overlay_image.shape[:2]
         positions = [
@@ -58,7 +58,7 @@ class InterfaceMultiplayer:
 
     @staticmethod
     def show_mole(image, index):# afficher image de la taupe
-        mole_image = cv2.imread("taupe.png", cv2.IMREAD_UNCHANGED)
+        mole_image = cv2.imread("picture/taupe.png", cv2.IMREAD_UNCHANGED)
         mole_image = cv2.resize(mole_image, (136, 136))
         h, w = mole_image.shape[:2]
         positions = [
@@ -86,7 +86,7 @@ class InterfaceMultiplayer:
     
     @staticmethod
     def show_mole2(image, index):# afficher image de la taupe
-        mole_image = cv2.imread("taupe.png", cv2.IMREAD_UNCHANGED)
+        mole_image = cv2.imread("picture/taupe.png", cv2.IMREAD_UNCHANGED)
         mole_image = cv2.resize(mole_image, (136, 136))
         h, w = mole_image.shape[:2]
         positions = [
@@ -113,7 +113,7 @@ class InterfaceMultiplayer:
     # Afficher l'image de la taupe morte
     @staticmethod
     def show_mole_dead(image, index):
-        mole_image = cv2.imread("taupeMorte.png", cv2.IMREAD_UNCHANGED)
+        mole_image = cv2.imread("picture/taupeMorte.png", cv2.IMREAD_UNCHANGED)
         mole_image = cv2.resize(mole_image, (136, 136))
         h, w = mole_image.shape[:2]
         positions = [
@@ -140,7 +140,7 @@ class InterfaceMultiplayer:
         # Afficher l'image de la taupe morte
     @staticmethod
     def show_mole_dead2(image, index):
-        mole_image = cv2.imread("taupeMorte.png", cv2.IMREAD_UNCHANGED)
+        mole_image = cv2.imread("picture/taupeMorte.png", cv2.IMREAD_UNCHANGED)
         mole_image = cv2.resize(mole_image, (136, 136))
         h, w = mole_image.shape[:2]
         positions = [
@@ -167,7 +167,7 @@ class InterfaceMultiplayer:
     # Afficher l'image du marteau
     @staticmethod
     def show_hammer(image, index):
-        hammer_image = cv2.imread("hammer.png", cv2.IMREAD_UNCHANGED)
+        hammer_image = cv2.imread("picture/hammer.png", cv2.IMREAD_UNCHANGED)
         hammer_image = cv2.resize(hammer_image, (260, 200))
         if hammer_image.shape[2] == 3:
             hammer_image = cv2.cvtColor(hammer_image, cv2.COLOR_BGR2BGRA)
@@ -210,7 +210,7 @@ class InterfaceMultiplayer:
     # Afficher l'image du marteau
     @staticmethod
     def show_hammer2(image, index):
-        hammer_image = cv2.imread("hammer.png", cv2.IMREAD_UNCHANGED)
+        hammer_image = cv2.imread("picture/hammer.png", cv2.IMREAD_UNCHANGED)
         hammer_image = cv2.resize(hammer_image, (260, 200))
         
         if hammer_image.shape[2] == 3:  # Ajouter un canal alpha si absent

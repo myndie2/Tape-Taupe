@@ -15,7 +15,7 @@ class Timer:
     def __init__(self):
         self.last_mole_time = None  
         self.current_mole_time = None  
-        self.start_time = None  
+        self.start_time = None
         self.time_limit = 60  
         self.stock_intervals = []  
 

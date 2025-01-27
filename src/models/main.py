@@ -9,7 +9,7 @@ import time
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player):
-    image_path = "imageSolo.png"
+    image_path = "picture/imageSolo.png"
     image = Interface.show_grid(image_path)
     # Afficher les vies et le score
     image = Interface.show_life(image, player.life)
@@ -18,7 +18,7 @@ def remove_mole(image, mole_position, player):
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe morte 
 def remove_dead_mole(image, mole_position, player):
-    image_path = "imageSolo.png"
+    image_path = "picture/imageSolo.png"
     image = Interface.show_grid(image_path)
     # Afficher les vies et le score
     image = Interface.show_life(image, player.life)
@@ -26,7 +26,7 @@ def remove_dead_mole(image, mole_position, player):
     return image
 
 def main():
-    image_path = "fondVert.png"
+    image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     if image is None:
         print("Erreur : Impossible de charger l'image de fond.")
@@ -39,7 +39,7 @@ def main():
     grid_player = GridPlayer()
 
     # Affichage de la grille de jeu
-    image_path2 = "imageSolo.png"
+    image_path2 = "picture/imageSolo.png"
     image = Interface.show_grid(image_path2)
     if image is None:
         print("Erreur : Impossible de charger l'image de fond.")
@@ -126,11 +126,11 @@ def main():
 
     if player.life == 0:
         # Affichage du loser si le joueur n'a plus de vie
-        image_path = "fondVert.png"
+        image_path = "picture/fondVert.png"
         image = cv2.imread(image_path)
         image = Interface.show_loser(image)
 
-    image_path = "stat.png"
+    image_path = "picture/stat.png"
     image = cv2.imread(image_path)
     # Calcul des statistiques
     reussite = player.calculateStatPercentageSuccessPlayer(mole_grid.nb_mole)
@@ -141,7 +141,7 @@ def main():
     
 
     # Affichage du finish 
-    image_path = "fondVert.png"
+    image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     image = Interface.show_finish(image)
 
