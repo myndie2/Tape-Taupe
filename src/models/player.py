@@ -19,7 +19,7 @@ class Player:
         self.name = input("Entrez votre nom: ")
         self.score = 0
         self.level = int(input("Entrez le niveau auquel vous souhaitez jouer (entre 1-3): "))
-        self.time_sleep = {1:3, 2:3, 3:1}.get(self.level, 2)
+        self.time_sleep = {1:5, 2:4, 3:3}.get(self.level, 2)
         self.life = life
         self.reactions_times = [] # stocke les temps de réaction
         self.stats = {  # dictionnaire
@@ -82,9 +82,7 @@ class Player:
         if self.stats["total_moles_tapees"] == 0:#aucune taupe tapée
             return 0.0
         return (self.stats["total_moles_tapees"] / nb_mole) * 100
-
-    def get_total_moles_tapees(self) -> int:
-        return self.stats["total_moles_tapees"]
+    
     
     # Enregistre le temps de réaction
     def record_reaction_time(self, start_time):

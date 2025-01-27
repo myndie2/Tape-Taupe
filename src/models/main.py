@@ -63,7 +63,7 @@ def main():
     time_sleep = player.time_sleep
 
     # Nombre de manches
-    num_manches = 5
+    num_manches = 10
     current_manche = 0
 
     #effet sonore
