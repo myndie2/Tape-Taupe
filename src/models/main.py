@@ -8,6 +8,10 @@ from timer import Timer
 from audio import Audio
 import time
 import threading
+from requests import post
+import json
+
+BASE_URL = "http://172.19.220.19:3000"
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player):
@@ -26,6 +30,25 @@ def remove_dead_mole(image, mole_position, player):
     image = Interface.show_life(image, player.life)
     Interface.show_score(player.score, image)
     return image
+
+def api_post(path, payload):
+    try:
+        url = f"{BASE_URL}{path}"
+        response= post(url, json=payload)
+        return response.json()
+    except Exception as e:
+        print(f"Error: {e}")
+        return None
+
+def send_game_data(player, mole_grid):
+    playload = {
+        "score": player.score,
+        "lives": player.life,
+        "nb_mole" : mole_grid.nb_mole,
+        "success_rate" : player.calculateStatPercentageSuccessPlayer(mole_grid.nb_mole),
+        "average_speed" : player.calculateStatAveragePlayerSpeed()
+    }
+    return api_post("/dweet/for/un-nom-original",playload)
 
 def main():
     image_path = "picture/fondVert.png"
@@ -134,7 +157,9 @@ def main():
             image = remove_mole(image, mole_grid.position_mole, player)
 
         # Incrémentation du nombre de manches
+        send_game_data(player, mole_grid)
         current_manche += 1
+
 
     if player.life == 0:
         # Affichage du loser si le joueur n'a plus de vie
@@ -156,6 +181,9 @@ def main():
     image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     image = Interface.show_finish(image)
+
+    #Envoi des statistiques finales
+    send_game_data(player, mole_grid)
 
     # #fin effet sonores
     Audio.stop_background_music()
