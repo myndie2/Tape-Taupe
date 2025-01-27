@@ -5,7 +5,9 @@ from moleGrid import MoleGrid
 from interface import Interface
 from player import Player
 from timer import Timer
+from audio import Audio
 import time
+import threading
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player):
@@ -64,6 +66,12 @@ def main():
     num_manches = 5
     current_manche = 0
 
+    #effet sonore
+    # Démarrer la musique de fond
+    background_thread = threading.Thread(target=Audio.play_background_music)
+    background_thread.daemon = True
+    background_thread.start()
+
     # Boucle principale du jeu
     while current_manche < num_manches and player.life > 0:
         # Démarrage du chronomètre (que au premier tour)
@@ -103,6 +111,8 @@ def main():
                 reaction_time = player.record_reaction_time(start_time)
                 # Bonne taupe tapée 
                 image = Interface.show_hammer(image, mole_grid.position_mole)
+                #ajout effet sonore comme joueur ayant tapé la taupe
+                Audio.audiomole()
                 image = Interface.show_mole_dead(image, mole_grid.position_mole)
                 timer.updateTimes()
                 cv2.imshow("Game Base", image)
@@ -111,6 +121,8 @@ def main():
             else:
                 # Mauvaise taupe tapée
                 image = Interface.show_hammer(image, position)
+                #ajout effet sonore comme joueur ayant tapé la taupe
+                Audio.audiomole()
                 cv2.imshow("Game Base", image)
                 cv2.waitKey(1000)
                 image = remove_dead_mole(image, mole_grid.position_mole, player)
@@ -145,6 +157,9 @@ def main():
     image = cv2.imread(image_path)
     image = Interface.show_finish(image)
 
+    # #fin effet sonores
+    Audio.stop_background_music()
+
     cv2.imshow("Game Base", image)
     cv2.waitKey(0)  
     camera.release()
@@ -152,70 +167,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# Ancienne version du main
-
-# from moleGrid import MoleGrid
-# from player import Player
-# from playerGrid import GridPlayer
-# from timer import Timer
-# from interface import Interface
-# import time
-# import cv2
-# # from multiPlayer import MultiPlayer
-
-# def main():
-#     image_path = "fondVert.png"
-#     image = cv2.imread(image_path)
-
-#     # Initialisation
-#     player = Player(score= 0, life= 3)
-#     gridplayer = GridPlayer()
-#     moleGrid = MoleGrid()
-#     timer = Timer()
-
-#     # Affichage de bienvenue dans le jeu puis affichage de l'interface avec la grille
-#     while timer.start_time == None:
-#         image = Interface.welcome(image)
-#         image_path2 = "imageSolo.png"
-#         image = Interface.show_grid(image_path2)
-
-#         # Lancer le chronomètre dès qu'une taupe apparaît
-#         timer.startlimit()
-#         moleGrid.updateGrid()
-#         while timer.current_mole_time != 120 or player.life != 0:
-#             while player.tapMole(gridplayer.is_one_aruco_hidden(), moleGrid.position_mole) == True or player.lifeLess() == None:
-#                 moleGrid.updateGrid()
-#                 gridplayer.run()
-#                 if gridplayer.is_one_aruco_hidden() == True and gridplayer.position == moleGrid.position_mole:
-#                     Interface.show_hammer(image, moleGrid.position_mole)
-#                     timer.sleep(3)
-#                     player.addPoints()
-#                     Interface.show_score(player.score, image)
-#                     Interface.show_mole_dead(image, moleGrid.position_mole)
-#                     timer.sleep(3)
-#                     moleGrid.toBeTap()
-#                 elif gridplayer.is_one_aruco_hidden() == True and gridplayer.position != moleGrid.position_mole:
-#                     Interface.show_hammer(image, gridplayer.position)
-#                     timer.sleep(3)
-#                     Interface.show_life(image, player.life)
-#                     timer.sleep(3)
-#                     player.lifeLess()
-#                 else:
-#                     Interface.show_life(image, player.life)
-#                     timer.sleep(3)
-#                     player.lifeLess()
-
-#         if player.life == 0:
-#             Interface.show_loser()
-#             time.sleep(3)
-#         else:
-#             Interface.show_finish()
-#             time.sleep(3)
-#         player.calculateStatAveragePlayerSpeed()
-#         player.calculateStatPercentageSuccessPlayer()
-#         Interface.show_stats()
-
-# if __name__ == "__main__":
-#     main()

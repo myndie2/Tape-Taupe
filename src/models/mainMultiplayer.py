@@ -5,7 +5,9 @@ from moleGrid import MoleGrid
 from interfaceMultiplayer import InterfaceMultiplayer
 from player import Player
 from timer import Timer
+from audio import Audio
 import time
+import threading
 
 # Mettre à jour l'affichage pour faire apparaitre une taupe vivante
 def remove_mole(image, mole_position, player1, player2):
@@ -72,6 +74,13 @@ def main():
     num_manches = 5
     current_manche = 0
 
+    #effet sonore
+    # Démarrer la musique de fond
+    background_thread = threading.Thread(target=Audio.play_background_music)
+    background_thread.daemon = True
+    background_thread.start()
+
+
     while current_manche < num_manches and player1.life > 0 and player2.life > 0:
         # Démarrage du chronomètre (que au premier tour)
         if current_manche == 0:
@@ -121,6 +130,9 @@ def main():
                     if player1.tapMole(camera, grid_player1, mole_grid1.position_mole):
                         reaction_time1 = player1.record_reaction_time(start_time_player1)
                         image = InterfaceMultiplayer.show_hammer(image, mole_grid1.position_mole)
+                        #ajout effet sonore comme joueur ayant tapé la taupe
+                        Audio.audiomole()
+
                         image = InterfaceMultiplayer.show_mole_dead(image, mole_grid1.position_mole)
                         timer.updateTimes()
                         cv2.imshow("Game Base", image)
@@ -128,6 +140,9 @@ def main():
                         image = remove_mole(image, mole_grid1.position_mole, player1, player2)
                     else:
                         image = InterfaceMultiplayer.show_hammer(image, position1)
+                        #ajout effet sonore comme joueur ayant tapé la taupe
+                        Audio.audiomole()
+
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
                         image = remove_dead_mole(image, mole_grid1.position_mole, player1,player2)
@@ -142,6 +157,9 @@ def main():
                     if player2.tapMole(camera, grid_player2, mole_grid2.position_mole):
                         reaction_time2 = player2.record_reaction_time(start_time_player2)
                         image = InterfaceMultiplayer.show_hammer2(image, mole_grid2.position_mole)
+                        #ajout effet sonore comme joueur ayant tapé la taupe
+                        Audio.audiomole()
+
                         image = InterfaceMultiplayer.show_mole_dead2(image, mole_grid2.position_mole)
                         timer.updateTimes()
                         cv2.imshow("Game Base", image)
@@ -149,6 +167,9 @@ def main():
                         image = remove_mole(image, mole_grid2.position_mole, player1, player2)
                     else:
                         image = InterfaceMultiplayer.show_hammer2(image, position2)
+                        #ajout effet sonore comme joueur ayant tapé la taupe
+                        Audio.audiomole()
+
                         cv2.imshow("Game Base", image)
                         cv2.waitKey(1000)
                         image = remove_dead_mole(image, mole_grid2.position_mole, player1, player2)
@@ -188,6 +209,9 @@ def main():
     image_path = "picture/fondVert.png"
     image = cv2.imread(image_path)
     image = InterfaceMultiplayer.show_finish(image)
+
+    #fin effet sonores
+    Audio.stop_background_music()
 
     cv2.imshow("Game Base", image)
     cv2.waitKey(0)  
